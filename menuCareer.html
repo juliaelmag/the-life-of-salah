@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title data-i18n="title">Career — Mohamed Salah</title>
+    <title>Career — Mohamed Salah</title>
     <meta http-equiv="refresh" content="180;url=index.html">
     <link rel="stylesheet" href="style.css">
 
@@ -391,7 +391,7 @@
 
         <!-- MAIN CONTENT -->
         <main class="content" id="mainContent">
-          <a class="back-flag" href="menuHome.html" title="Back to Home" data-i18n="back"></a>
+          <a class="back-flag" href="menuHome.html" title="Back to Home"></a>
 
           <div class="chapter-tag">Chapter 2 • Professional Career</div>
           <h1>Professional Career</h1>
@@ -859,40 +859,6 @@
           }
         });
       });
-    </script>
-    <script>
-      // Shared language + color-mode persistence and page-level translations
-      (function(){
-        const pageTranslations = {
-          en: { back: '← Back to Home', title: 'Career' },
-          es: { back: '← Volver al Inicio', title: 'Carrera' },
-          ar: { back: '← العودة إلى القائمة', title: 'المسيرة' },
-          zh: { back: '← 返回主頁', title: '職業生涯' }
-        };
-
-        function applySavedLang(){
-          try{ const code = localStorage.getItem('siteLang') || 'en'; applyLangToPage(code); }
-          catch(e){}
-        }
-
-        function applyLangToPage(code){
-          const map = pageTranslations[code] || pageTranslations.en;
-          document.querySelectorAll('[data-i18n]').forEach(el=>{
-            const key = el.getAttribute('data-i18n');
-            if (map[key]) el.textContent = map[key];
-            if (code === 'ar') document.documentElement.setAttribute('dir','rtl');
-            else document.documentElement.setAttribute('dir','ltr');
-          });
-        }
-
-        function applySavedColorMode(){
-          try{ const m = localStorage.getItem('colorMode'); if (m) document.body.classList.add(m); }
-          catch(e){}
-        }
-
-        applySavedLang();
-        applySavedColorMode();
-      })();
     </script>
   </body>
 </html>

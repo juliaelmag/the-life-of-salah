@@ -19,6 +19,31 @@
         --marker-size: 60px;
         --stagger: 260px;
       }
+
+      html, body {
+        height:100%; margin:0;
+        font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        background:var(--bg); color:#fff;
+      }
+
+      .page{
+        min-height:100vh;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:clamp(18px,4vw,48px);
+      }
+
+      /* Layout */
+      .layout{
+        max-width:clamp(760px, 80vw, 1400px);
+        width:100%;
+        display:grid;
+        grid-template-columns:1fr minmax(320px, 1.2fr);
+        gap:clamp(12px,2.5vw,36px);
+      }
+
+      /* Hero image */
       .hero-wrap{
         position:relative;
         border-radius:18px;
@@ -273,12 +298,12 @@
         <main class="content" id="mainContent">
 
           <!-- ⭐ waving flag back button -->
-          <a class="back-flag" href="menuHome.html" title="Back to Home" data-i18n="back"></a>
+          <a class="back-flag" href="menuHome.html" title="Back to Home"></a>
 
-          <div class="chapter-tag" data-i18n="chapter">Chapter 1 • Early Life</div>
-          <h1 data-i18n="title">Early Life</h1>
+          <div class="chapter-tag">Chapter 1 • Early Life</div>
+          <h1>Early Life</h1>
 
-          <div class="lede" data-i18n="lede">
+          <div class="lede">
             Born June 15, 1992 in Nagrig, Gharbia, Egypt — a small village where Salah spent his childhood balancing school, family, and endless hours of football in the dusty streets.
           </div>
 
