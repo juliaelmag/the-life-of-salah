@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Early Life — Mohamed Salah</title>
+    <meta http-equiv="refresh" content="180;url=index.html">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+      :root{
+        --accent: #92201D;
+        --warm: #e9b872;
+        --sand: #f4e7d8;
+        --bg: linear-gradient(180deg,#070304,#1b0907);
+        --muted: #d0c7c5;
+        --shadow: 0 18px 50px rgba(0,0,0,0.6);
+        --timeline-card-max: 820px;
+        --marker-size: 60px;
+        --stagger: 260px;
+      }
+      .hero-wrap{
+        position:relative;
+        border-radius:18px;
+        overflow:hidden;
+        box-shadow:var(--shadow);
+        border:4px solid rgba(146,32,29,0.12);
+        max-height:60vh;
+      }
+
+      .hero-wrap img{
+        width:100%;
+        height:100%;
+        object-fit:cover;
+        display:block;
+        max-height:100%;
+        transform:scale(1.02);
+        transition:transform 600ms cubic-bezier(.2,.9,.3,1), filter 600ms ease;
+        filter:saturate(1.05) contrast(1.03);
+      }
+
+      .hero-wrap:hover img{
+        transform:scale(1.06);
+        filter:saturate(1.12) contrast(1.06);
+      }
+
+      .content{
+        padding:24px 26px 26px;
+        background: radial-gradient(circle at top left, rgba(255,255,255,0.12), rgba(12,6,6,0.85));
+        border-radius:18px;
+        border:1px solid rgba(255,255,255,0.06);
+        box-shadow:var(--shadow);
+      }
+
+      .chapter-tag{
+        font-size:0.8rem;
+        text-transform:uppercase;
+        letter-spacing:0.14em;
+        color:var(--warm);
+        margin-bottom:6px;
+        opacity:0.9;
+      }
+
+      h1{
+        margin:0 0 10px;
+        font-size:2.2rem;
+        letter-spacing:0.6px;
+      }
+
+      .lede{
+        color:var(--muted);
+        margin-bottom:18px;
+        font-size:0.95rem;
+        line-height:1.55;
+      }
+
+      /* ⭐ BACK BUTTON — waving Egyptian flag */
+      .back-flag {
+        display:inline-block;
+        width:64px;
+        height:40px;
+        background-image:url("egyptflag.png");
+        background-size:cover;
+        background-position:center;
+        border-radius:6px;
+        margin-bottom:18px;
+        cursor:pointer;
+        border:2px solid rgba(255,255,255,0.25);
+
+        /* Glow */
+        box-shadow:
+          0 0 12px rgba(255,215,0,0.55),
+          0 0 20px rgba(255,215,0,0.35),
+          0 0 30px rgba(255,215,0,0.25);
+
+        /* Wave */
+        animation: flagWave 2.8s ease-in-out infinite;
+
+        transition: transform 180ms ease, box-shadow 180ms ease;
+      }
+
+      .back-flag:hover{
+        transform: translateY(-3px);
+        box-shadow:
+          0 0 16px rgba(255,215,0,0.75),
+          0 0 26px rgba(255,215,0,0.55),
+          0 0 36px rgba(255,215,0,0.4);
+      }
+
+      .back-flag:active{
+        transform:scale(0.96);
+      }
+
+      /* Waving keyframes */
+      @keyframes flagWave {
+        0%   { transform: perspective(300px) rotateY(0deg); }
+        20%  { transform: perspective(300px) rotateY(-12deg); }
+        40%  { transform: perspective(300px) rotateY(8deg); }
+        60%  { transform: perspective(300px) rotateY(-6deg); }
+        80%  { transform: perspective(300px) rotateY(4deg); }
+        100% { transform: perspective(300px) rotateY(0deg); }
+      }
+
+      /* Sections */
+      .section{
+        background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.36));
+        border-left:6px solid rgba(146,32,29,0.18);
+        padding:18px 16px;
+        border-radius:12px;
+        margin-bottom:16px;
+      }
+
+      .section h3{
+        margin:0 0 6px;
+        color:var(--accent);
+      }
+
+      .section p{
+        margin:6px 0;
+        font-size:0.95rem;
+        line-height:1.6;
+      }
+
+      /* Accordion */
+      .accordion button{
+        width:100%; background:transparent; border:0;
+        padding:10px 4px;
+        text-align:left; font-weight:700; cursor:pointer; color:#fff;
+        position:relative;
+      }
+
+      .accordion button::after{
+        content:'';
+        position:absolute;
+        right:4px; top:16px;
+        width:9px; height:9px;
+        border-right:2px solid #fff;
+        border-bottom:2px solid #fff;
+        transform:rotate(45deg);
+        transition:transform 260ms ease;
+      }
+
+      .accordion button.expanded::after{
+        transform:rotate(225deg);
+      }
+
+      .panel{
+        max-height:0;
+        overflow:hidden;
+        opacity:0;
+        transition:max-height 360ms ease, opacity 240ms ease;
+      }
+
+      .panel.open { opacity:1; margin-top:6px; }
+
+      /* Timeline */
+      .timeline-vertical{
+        position:relative;
+        padding:24px 12px 12px;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+      }
+
+      .timeline-vertical::before{
+        content:'';
+        position:absolute;
+        left:50%; top:20px; bottom:20px;
+        width:8px;
+        background:linear-gradient(180deg, rgba(146,32,29,0.9), rgba(233,184,114,0.3));
+        border-radius:8px;
+        transform:translateX(-50%);
+      }
+
+      .event{
+        position:relative;
+        display:flex;
+        align-items:flex-start;
+        justify-content:center;
+        gap:18px;
+        width:100%;
+        max-width:min(calc(var(--timeline-card-max) + var(--stagger)),100%);
+        margin:26px 0;
+        opacity:0;
+        transform:translateY(18px);
+        transition:opacity 520ms ease, transform 520ms cubic-bezier(.2,.9,.3,1);
+      }
+
+      .event.visible{
+        opacity:1;
+        transform:translateY(0);
+      }
+
+      .event .card{
+        background:radial-gradient(circle at top left, rgba(255,255,255,0.12), rgba(10,4,4,0.96));
+        padding:16px 14px;
+        border-radius:12px;
+        box-shadow:0 10px 30px rgba(0,0,0,0.55);
+        border:1px solid rgba(255,255,255,0.06);
+      }
+
+      .event h4{ color:var(--accent); margin:6px 0; }
+      .event time{ color:var(--warm); font-weight:700; font-size:0.9rem; }
+
+      .event .marker{
+        position:absolute;
+        top:6px;
+        width:var(--marker-size);
+        height:var(--marker-size);
+        border-radius:50%;
+        background:var(--sand);
+        left:50%;
+        transform:translateX(-50%);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        border:4px solid rgba(146,32,29,0.12);
+        box-shadow:0 14px 34px rgba(0,0,0,0.55);
+      }
+
+      /* Landscape stagger */
+      .event.left .card{ transform:translateX(calc(-1 * var(--stagger))); }
+      .event.right .card{ transform:translateX(var(--stagger)); }
+
+      .event.visible.left .card,
+      .event.visible.right .card{ transform:translateX(0); }
+
+      /* Portrait mode – remove stagger */
+      @media (orientation:portrait){
+        :root { --stagger:0; --marker-size:52px; --timeline-card-max:600px; }
+        .timeline-vertical{ align-items:flex-start; padding-left:calc(var(--marker-size) * 0.8); }
+        .timeline-vertical::before{ left:calc(var(--marker-size) * 0.8); }
+        .event .marker{ left:calc(var(--marker-size) * 0.8); transform:none; }
+        .event .card{ margin-left: calc(var(--marker-size) + 18px); }
+      }
+
+      @media (max-width:1000px){
+        .layout{ grid-template-columns:1fr; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+      <div class="layout">
+
+        <!-- Hero -->
+        <div class="hero-wrap">
+          <img src="young.jpeg" alt="Young Mohamed Salah" onerror="this.style.opacity=0.06;">
+        </div>
+
+        <!-- Content -->
+        <main class="content" id="mainContent">
+
+          <!-- ⭐ waving flag back button -->
+          <a class="back-flag" href="menuHome.html" title="Back to Home" data-i18n="back"></a>
+
+          <div class="chapter-tag" data-i18n="chapter">Chapter 1 • Early Life</div>
+          <h1 data-i18n="title">Early Life</h1>
+
+          <div class="lede" data-i18n="lede">
+            Born June 15, 1992 in Nagrig, Gharbia, Egypt — a small village where Salah spent his childhood balancing school, family, and endless hours of football in the dusty streets.
+          </div>
+
+          <!-- Background Section -->
+          <div class="section">
+            <h3>Birth & Family Background</h3>
+            <p><strong>Born:</strong> June 15, 1992</p>
+            <p><strong>Birthplace:</strong> Nagrig, Basyoun, Gharbia Governorate</p>
+            <p><strong>Full Name:</strong> Mohamed Salah Hamed Mahrous Ghaly</p>
+            <p>Raised in a modest household, Salah learned discipline and resilience from his hardworking father. These values stayed with him throughout his career.</p>
+          </div>
+
+          <!-- Hometown -->
+          <div class="section">
+            <h3>Hometown — Nagrig Village</h3>
+            <p>A quiet village in the Nile Delta region where Salah first developed his passion for football.</p>
+            <p>Today, Nagrig has improved schools and facilities thanks to Salah’s generosity.</p>
+          </div>
+
+          <!-- Accordion -->
+          <div class="section accordion">
+            <button aria-expanded="false">Education & Youth Football Career</button>
+            <div class="panel">
+              <p>As a child, Salah balanced school with football training. At age 14, he traveled to Cairo to join a professional youth academy — a major turning point in his life.</p>
+              <p><strong>2006–2010:</strong> Early academy years where he sharpened technique and discipline.</p>
+            </div>
+          </div>
+
+          <div class="section accordion">
+            <button aria-expanded="false">Personality & Character</button>
+            <div class="panel">
+              <p>Known for humility, dedication, and strong family values, Salah earned respect from teammates and coaches early in his journey.</p>
+            </div>
+          </div>
+
+          <!-- Challenges -->
+          <div class="section">
+            <h3>Early Challenges & Obstacles</h3>
+            <p>Financial constraints, limited training facilities, homesickness, and constant travel were difficulties Salah endured before reaching the professional stage.</p>
+          </div>
+
+          <!-- Timeline -->
+          <div class="section">
+            <h3>Early Life Timeline</h3>
+
+            <div class="timeline-vertical" id="timeline">
+
+              <!-- 1992 -->
+              <article class="event left">
+                <div class="marker">
+                  <svg viewBox="0 0 64 64">
+                    <defs>
+                      <linearGradient id="g1" x1="0" x2="1">
+                        <stop offset="0" stop-color="#ffdca8"/>
+                        <stop offset="1" stop-color="#ffb86b"/>
+                      </linearGradient>
+                    </defs>
+                    <circle cx="32" cy="32" r="28" fill="url(#g1)"/>
+                  </svg>
+                </div>
+                <div class="card">
+                  <time>1992</time>
+                  <h4>Born in Nagrig, Egypt</h4>
+                  <p>Salah was born in a small rural village where football quickly became an important part of his childhood.</p>
+                </div>
+              </article>
+
+              <!-- 1998–2006 -->
+              <article class="event right">
+                <div class="marker">
+                  <svg viewBox="0 0 64 64">
+                    <circle cx="32" cy="32" r="28" fill="#f9e6d0"/>
+                  </svg>
+                </div>
+                <div class="card">
+                  <time>1998–2006</time>
+                  <h4>Street Football & Youth Teams</h4>
+                  <p>These were Salah’s formative football years — street matches, school teams, and local youth clubs.</p>
+                </div>
+              </article>
+
+              <!-- 2006 -->
+              <article class="event left">
+                <div class="marker">
+                  <svg viewBox="0 0 64 64">
+                    <circle cx="32" cy="32" r="28" fill="#ffe9cf"/>
+                  </svg>
+                </div>
+                <div class="card">
+                  <time>2006</time>
+                  <h4>Joins Professional Academy</h4>
+                  <p>At age 14, Salah moved to Cairo to join a professional youth academy — a big leap for a young teenager.</p>
+                </div>
+              </article>
+
+              <!-- 2010 -->
+              <article class="event right">
+                <div class="marker">
+                  <svg viewBox="0 0 64 64">
+                    <circle cx="32" cy="32" r="28" fill="#ffdca1"/>
+                  </svg>
+                </div>
+                <div class="card">
+                  <time>2010</time>
+                  <h4>Senior Debut</h4>
+                  <p>Salah made his first senior appearance and quickly impressed with his blazing pace and sharp technique.</p>
+                </div>
+              </article>
+
+              <!-- 2011 -->
+              <article class="event left">
+                <div class="marker">
+                  <svg viewBox="0 0 64 64">
+                    <circle cx="32" cy="32" r="28" fill="#f7e6d6"/>
+                  </svg>
+                </div>
+                <div class="card">
+                  <time>2011</time>
+                  <h4>Scouts Take Notice</h4>
+                  <p>International scouts observed Salah’s explosive rise — paving the way for his eventual move to Europe.</p>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+        </main>
+      </div>
+    </div>
+
+    <script>
+      /* Accordion */
+      document.querySelectorAll('.accordion').forEach(acc => {
+        const btn = acc.querySelector('button');
+        const panel = acc.querySelector('.panel');
+        btn.addEventListener('click', () => {
+          const open = btn.classList.contains('expanded');
+          btn.classList.toggle('expanded', !open);
+          btn.setAttribute('aria-expanded', String(!open));
+
+          if (!open){
+            panel.classList.add('open');
+            panel.style.maxHeight = panel.scrollHeight + 'px';
+          } else {
+            panel.classList.remove('open');
+            panel.style.maxHeight = null;
+          }
+        });
+      });
+
+      /* Timeline reveal */
+      const events = document.querySelectorAll('.timeline-vertical .event');
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting){
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold:0.15 });
+
+      events.forEach(ev => observer.observe(ev));
+    </script>
+  </body>
+</html>

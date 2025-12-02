@@ -1,0 +1,286 @@
+body {
+  background-color: black;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: black;
+}
+
+li {
+  float: right;
+}
+
+li p {
+  color: white;
+  text-align: center;
+  padding: 0px 16px;
+  text-decoration: none;
+}
+
+li a {
+  display: block;
+  color: white;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+li  a:hover {
+    color: grey;
+  }
+
+/* Slideshow container */
+.slideshow-container {
+  max-width: 85%;
+  position: relative;
+  margin: auto;
+}
+
+/* Hide slideshow images by default */
+.mySlides {
+  display: none;
+}
+
+/* Slideshow next & previous buttons */
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  width: auto;
+  margin-top: -22px;
+  padding: 16px;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  transition: 0.6s ease;
+  border-radius: 0 3px 3px 0;
+  user-select: none;
+}
+
+/* Slideshow position the "next button" to the right */
+.next {
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+/* Slideshow on hover, add a black background color with a little bit see-through */
+.prev:hover, .next:hover {
+  background-color: rgba(0,0,0,0.8);
+}
+
+/* Slideshow caption text */
+.text {
+  color: #f2f2f2;
+  font-size: 15px;
+  padding: 8px 12px;
+  position: absolute;
+  bottom: 8px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Slideshow dots/bullets/indicators */
+.dot {
+  cursor: pointer;
+  height: 15px;
+  width: 15px;
+  margin: 0 2px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.6s ease;
+}
+
+.active, .dot:hover {
+  background-color: #717171;
+}
+
+/* Slideshow fading animation */
+.fade {
+  animation-name: fade;
+  animation-duration: 3s;
+}
+
+@keyframes fade {
+  from {opacity: .4}
+  to {opacity: 1}
+}
+
+/* Columns */
+.flex-container {
+  display: flex;
+  background-color: black;
+}
+
+.flex-container > div {
+  background-color: white;
+  color: white;
+  width: 50%;
+  margin: 10px;
+  padding: 20px;
+  font-size: 30px;
+}
+
+/* The modal (background) */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1; /* Sit on top */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgb(0,0,0); /* Fallback color */
+  background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+}
+
+/* hmmm I'm confused */
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  border: 3px solid green;
+}
+
+/* Modal Content/Box */
+.modal-content {
+  background-color: #fefefe;
+  margin: 15% auto; /* 15% from the top and centered */
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%; /* Could be more or less, depending on screen size */
+}
+
+/*Button */
+.button-box {
+    display: flex;
+    height: 200px;
+  border: 0;
+    align-items: center;
+    justify-content: center;
+  }
+
+/* Change button colors and other attributes here. */
+.button {
+    display: inline-block;
+    background-color: #04AA6D;
+    padding: 15px 32px;
+    border: 1px solid white;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 10px;
+    margin-right: 0;
+    cursor: pointer;
+    font: inherit;
+    font-size: 16px;
+    color: white;
+    text-align: center;
+  }
+
+/*Hover color...not relevant for touch screen*/
+
+button:hover {
+    color: #4682B4;
+}
+
+/*Navigation */
+.sidebar {
+  margin: 0;
+  padding: 0;
+  width: 200px;
+  background-color: black;
+  position: fixed;
+  height: 90vh;
+  overflow: auto;
+}
+
+.sidebar a {
+  display: block;
+  color: white;
+  padding: 16px;
+  text-decoration: none;
+  border: 1px solid white;
+  background-color: grey;
+
+
+}
+
+.sidebar a.active {
+  width: auto;
+  background-color: #04AA6D;
+  color: white;
+  border: 1px solid white;
+
+}
+
+.sidebar a:hover:not(.active) {
+  width: auto;
+  background-color: #555;
+  color: white;
+}
+
+.maincontent {
+  margin-left: 300px;
+  padding: 1px 16px;
+  color: white;
+}
+
+/* Landscape-first helpers and portrait-rotate overlay */
+/* When in portrait orientation show a full-screen message asking user to rotate device. */
+@media (orientation: portrait) {
+  /* overlay message using body pseudo-element so no HTML changes required */
+  body::before {
+    content: 'Please rotate your device to landscape for the best experience';
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.95);
+    color: white;
+    font-size: 1.4rem;
+    text-align: center;
+    padding: 20px;
+    z-index: 99999;
+    line-height: 1.3;
+  }
+
+  /* visually de-emphasize the site behind the message and prevent interactions */
+  body > * {
+    pointer-events: none;
+    user-select: none;
+    filter: blur(2px) brightness(0.6);
+  }
+}
+
+/* Landscape-specific tweaks: prefer wider sidebar and centered content */
+@media (orientation: landscape) and (min-width: 800px) {
+  .sidebar { width: 260px; height: 100vh; }
+  .maincontent { margin-left: 300px; padding: 24px; }
+  .slideshow-container { max-width: 90%; }
+}
+
+@media screen and (max-width: 700px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+  .sidebar a {float: left;}
+  .maincontent {margin-left: 0;}
+}
+
+@media screen and (max-width: 400px) {
+  .sidebar a {
+    text-align: center;
+    float: none;
+  }
+}
+  

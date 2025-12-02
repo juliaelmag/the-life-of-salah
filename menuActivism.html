@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Activism & Philanthropy — Mohamed Salah</title>
+    <meta http-equiv="refresh" content="180;url=index.html">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+      :root{
+        --accent: #92201D;
+        --warm: #e9b872;
+        --sand: #f4e7d8;
+        --bg: linear-gradient(180deg,#070304,#1b0907);
+        --muted: #d0c7c5;
+        --shadow: 0 18px 50px rgba(0,0,0,0.6);
+        --card-radius: 18px;
+      }
+
+      html, body{
+        height:100%;
+        margin:0;
+        font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        background:var(--bg);
+        color:#fff;
+      }
+
+      .page{
+        min-height:100vh;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:clamp(18px,4vw,48px);
+      }
+
+      .layout{
+        max-width:clamp(760px, 80vw, 1400px);
+        width:100%;
+        display:grid;
+        grid-template-columns: 1fr minmax(320px, 1.2fr);
+        gap:clamp(12px,2.5vw,36px);
+        align-items:flex-start;
+      }
+
+      /* Hero image */
+      .hero-wrap{
+        position:relative;
+        border-radius:var(--card-radius);
+        overflow:hidden;
+        box-shadow:var(--shadow);
+        border:4px solid rgba(146,32,29,0.12);
+        max-height:60vh;
+      }
+
+      .hero-wrap img{
+        width:100%;
+        height:100%;
+        object-fit:cover;
+        display:block;
+        transform:scale(1.02);
+        transition:transform 600ms cubic-bezier(.2,.9,.3,1), filter 600ms ease;
+        filter:saturate(1.05) contrast(1.04);
+      }
+
+      .hero-wrap::after{
+        content:"";
+        position:absolute;
+        inset:0;
+        background:radial-gradient(circle at top, rgba(0,0,0,0.2), transparent 55%);
+        pointer-events:none;
+      }
+
+      .hero-wrap:hover img{
+        transform:scale(1.06);
+        filter:saturate(1.14) contrast(1.06);
+      }
+
+      /* Content card */
+      .content{
+        padding:24px 26px 26px;
+        background: radial-gradient(circle at top left, rgba(255,255,255,0.12), rgba(12,6,6,0.9));
+        border-radius:var(--card-radius);
+        border:1px solid rgba(255,255,255,0.06);
+        box-shadow:var(--shadow);
+        box-sizing:border-box;
+      }
+
+      .chapter-tag{
+        font-size:0.8rem;
+        text-transform:uppercase;
+        letter-spacing:0.14em;
+        color:var(--warm);
+        margin-bottom:6px;
+        opacity:0.9;
+      }
+
+      h1{
+        margin:0 0 10px;
+        font-size:2.2rem;
+        letter-spacing:0.6px;
+      }
+
+      .lede{
+        color:var(--muted);
+        margin-bottom:18px;
+        font-size:0.95rem;
+        line-height:1.55;
+      }
+
+      /* Heart back button */
+      .back-heart{
+        display:inline-block;
+        width:56px;
+        height:50px;
+        background-image:url("heart.png");
+        background-size:cover;
+        background-position:center;
+        margin-bottom:18px;
+        cursor:pointer;
+
+        border-radius:14px;
+        border:2px solid rgba(255,255,255,0.3);
+        box-shadow:
+          0 0 14px rgba(255,60,80,0.65),
+          0 0 22px rgba(255,60,80,0.45),
+          0 0 32px rgba(255,60,80,0.35);
+
+        animation: heartPulse 2s ease-in-out infinite;
+        transition: transform 180ms ease, box-shadow 180ms ease;
+      }
+
+      .back-heart:hover{
+        transform: translateY(-3px) scale(1.04);
+        box-shadow:
+          0 0 18px rgba(255,90,110,0.85),
+          0 0 28px rgba(255,90,110,0.6),
+          0 0 38px rgba(255,90,110,0.45);
+      }
+
+      .back-heart:active{
+        transform: scale(0.95);
+      }
+
+      @keyframes heartPulse{
+        0%   { transform:scale(1); }
+        25%  { transform:scale(1.05); }
+        50%  { transform:scale(1); }
+        75%  { transform:scale(1.07); }
+        100% { transform:scale(1); }
+      }
+
+      /* Sections */
+      .section{
+        background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.4));
+        border-radius:12px;
+        padding:18px 16px 16px;
+        margin-bottom:16px;
+        border-left:6px solid rgba(146,32,29,0.18);
+        opacity:0;
+        transform:translateY(12px);
+        transition:opacity 450ms ease, transform 450ms ease;
+      }
+
+      .section.visible{
+        opacity:1;
+        transform:translateY(0);
+      }
+
+      .section h3{
+        margin:0 0 6px;
+        color:var(--accent);
+        font-size:1.05rem;
+      }
+
+      .section p{
+        margin:6px 0;
+        font-size:0.95rem;
+        line-height:1.6;
+      }
+
+      .subheading{
+        font-size:0.95rem;
+        margin-top:10px;
+        margin-bottom:4px;
+        font-weight:700;
+        color:var(--warm);
+        text-transform:uppercase;
+        letter-spacing:0.08em;
+      }
+
+      ul.bullets{
+        margin:4px 0 8px 18px;
+        padding:0;
+        font-size:0.95rem;
+      }
+
+      ul.bullets li{
+        margin-bottom:4px;
+      }
+
+      /* stat grid */
+      .stat-grid{
+        display:flex;
+        flex-wrap:wrap;
+        gap:10px;
+        margin:10px 0 8px;
+      }
+
+      .stat-box{
+        flex:1 1 130px;
+        min-width:130px;
+        background:rgba(0,0,0,0.55);
+        border-radius:10px;
+        padding:8px 10px;
+        border:1px solid rgba(255,255,255,0.1);
+      }
+
+      .stat-box span.label{
+        font-size:0.8rem;
+        text-transform:uppercase;
+        letter-spacing:0.09em;
+        color:var(--muted);
+        display:block;
+        margin-bottom:2px;
+      }
+
+      .stat-box span.value{
+        font-size:1.05rem;
+        font-weight:700;
+        color:var(--warm);
+      }
+
+      /* Accordion */
+      .accordion{
+        margin-top:10px;
+        border-radius:10px;
+        overflow:hidden;
+        border:1px solid rgba(255,255,255,0.12);
+        background:rgba(0,0,0,0.35);
+      }
+
+      .accordion button{
+        width:100%;
+        background:transparent;
+        border:0;
+        padding:10px 12px;
+        text-align:left;
+        font-weight:600;
+        cursor:pointer;
+        color:#fff;
+        position:relative;
+        font-size:0.93rem;
+      }
+
+      .accordion button::after{
+        content:'';
+        position:absolute;
+        right:12px;
+        top:50%;
+        width:9px;
+        height:9px;
+        border-right:2px solid #fff;
+        border-bottom:2px solid #fff;
+        transform:translateY(-50%) rotate(45deg);
+        transition:transform 260ms ease;
+      }
+
+      .accordion button.expanded::after{
+        transform:translateY(-50%) rotate(225deg);
+      }
+
+      .panel{
+        max-height:0;
+        overflow:hidden;
+        opacity:0;
+        transition:max-height 360ms ease, opacity 240ms ease;
+        padding:0 12px 0;
+        font-size:0.92rem;
+      }
+
+      .panel.open{
+        opacity:1;
+        padding-bottom:10px;
+      }
+
+      .panel p{
+        margin:6px 0;
+        line-height:1.55;
+      }
+
+      .quote{
+        font-style:italic;
+        border-left:4px solid rgba(233,184,114,0.8);
+        padding-left:10px;
+        margin-top:8px;
+      }
+
+      .quote-footer{
+        margin-top:4px;
+        font-size:0.85rem;
+        color:var(--muted);
+      }
+
+      @media (max-width:1000px){
+        .layout{
+          grid-template-columns:1fr;
+        }
+        .hero-wrap{
+          order:-1;
+        }
+      }
+
+      @media (orientation:portrait){
+        .page{
+          padding:18px;
+          align-items:flex-start;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+      <div class="layout">
+
+        <!-- HERO -->
+        <div class="hero-wrap" aria-hidden="true">
+          <!-- change filename if you use a different activism image -->
+          <img src="niceguy.jpg" alt="Mohamed Salah helping communities" onerror="this.style.opacity=0.08;">
+        </div>
+
+        <!-- CONTENT -->
+        <main class="content" id="mainContent">
+          <a class="back-heart" href="menuHome.html" title="Back to Home"></a>
+
+          <div class="chapter-tag">Chapter 3 • Activism & Philanthropy</div>
+          <h1>Activism & Philanthropy</h1>
+
+          <div class="lede">
+            Mohamed Salah’s impact goes far beyond football. Through education, healthcare, community projects, 
+            and quiet generosity, he has transformed lives in Egypt and beyond — becoming a humanitarian icon as well as a global sports star.
+          </div>
+
+          <!-- Educational Initiatives -->
+          <div class="section">
+            <h3>Educational Initiatives</h3>
+            <p>
+              Salah believes that education is the key to long-term change and has invested heavily in schools and learning opportunities,
+              especially in his hometown of Nagrig.
+            </p>
+
+            <div class="subheading">Schools in Nagrig</div>
+            <ul class="bullets">
+              <li>Built and funded a complete school complex in his hometown.</li>
+              <li>Provides free education to hundreds of children.</li>
+              <li>Modern facilities with computers, library, and sports equipment.</li>
+              <li>Hires qualified teachers and staff and covers operational costs, salaries, and materials.</li>
+            </ul>
+
+            <div class="subheading">Scholarship Programs</div>
+            <ul class="bullets">
+              <li>Funds scholarships for underprivileged students across Egypt.</li>
+              <li>Supports higher education for promising students who can’t afford tuition.</li>
+              <li>Runs university scholarship programs for talented youth from rural areas.</li>
+              <li>Covers books, supplies, and living expenses for scholarship recipients.</li>
+            </ul>
+
+            <div class="subheading">Educational Infrastructure</div>
+            <ul class="bullets">
+              <li>Renovated and upgraded multiple schools in Gharbia Governorate.</li>
+              <li>Donated classroom furniture, technology, and learning materials.</li>
+              <li>Established computer labs in rural schools.</li>
+              <li>Promoted literacy programs in underserved communities.</li>
+            </ul>
+
+            <div class="quote">
+              “Education is the foundation of progress. Every child deserves the opportunity to learn and succeed.”
+            </div>
+            <div class="quote-footer">— Mohamed Salah</div>
+          </div>
+
+          <!-- Healthcare Projects -->
+          <div class="section">
+            <h3>Healthcare Projects</h3>
+            <p>
+              From state-of-the-art facilities to life-saving equipment and individual treatments,
+              Salah has made healthcare a major focus of his giving.
+            </p>
+
+            <div class="subheading">Nagrig Medical Center</div>
+            <ul class="bullets">
+              <li>Built a modern medical facility in Nagrig equipped with up-to-date technology.</li>
+              <li>Provides free or low-cost healthcare to the local community.</li>
+              <li>Employs doctors, nurses, and medical staff whose salaries are covered through his support.</li>
+              <li>Serves thousands of patients every year.</li>
+            </ul>
+
+            <div class="subheading">Medical Equipment Donations</div>
+            <ul class="bullets">
+              <li>Donated over €400,000 worth of medical equipment to Egyptian hospitals.</li>
+              <li>Provided ambulances to rural areas with limited access to emergency services.</li>
+              <li>Funded dialysis machines for kidney patients.</li>
+              <li>Purchased incubators for newborn care units and supplied ventilators and intensive care equipment.</li>
+            </ul>
+
+            <div class="subheading">Patient Support & COVID-19 Response</div>
+            <ul class="bullets">
+              <li>Personally funded medical treatments and surgeries for patients who could not afford care.</li>
+              <li>Paid for cancer treatments and operations for dozens of children with serious conditions.</li>
+              <li>Supported families with medical expenses during the COVID-19 pandemic.</li>
+              <li>Donated funds, PPE, oxygen supplies, and COVID treatment equipment to hospitals and frontline workers.</li>
+            </ul>
+
+            <div class="quote">
+              “Healthcare is a right, not a privilege. I want to help those who need it most.”
+            </div>
+            <div class="quote-footer">— Mohamed Salah</div>
+          </div>
+
+          <!-- Community Development -->
+          <div class="section">
+            <h3>Community Development</h3>
+            <p>
+              Salah has transformed his hometown into a model of rural development, improving everyday life for thousands of people.
+            </p>
+
+            <div class="subheading">Infrastructure in Nagrig</div>
+            <ul class="bullets">
+              <li>Funded the installation of a modern sewage system for the village.</li>
+              <li>Improved road infrastructure and street paving.</li>
+              <li>Installed street lighting throughout the community.</li>
+              <li>Upgraded water supply systems.</li>
+              <li>Built public parks and recreational facilities.</li>
+            </ul>
+
+            <div class="subheading">Youth Development</div>
+            <ul class="bullets">
+              <li>Established a youth football academy in Nagrig with free coaching and equipment.</li>
+              <li>Built football pitches and sports facilities for young players.</li>
+              <li>Sponsors youth sports programs across Egypt.</li>
+              <li>Supports mentorship programs for aspiring athletes.</li>
+            </ul>
+
+            <div class="subheading">Economic Support</div>
+            <ul class="bullets">
+              <li>Provides financial support for struggling families in his hometown.</li>
+              <li>Offers monthly stipends for widows and elderly residents.</li>
+              <li>Helps local entrepreneurs with business loans and start-up support.</li>
+              <li>Creates employment opportunities through his charitable foundation and projects.</li>
+            </ul>
+          </div>
+
+          <!-- Direct Assistance -->
+          <div class="section">
+            <h3>Direct Financial Assistance</h3>
+            <p>
+              Beyond large projects, Salah responds to individual needs with empathy and generosity.
+            </p>
+
+            <div class="subheading">Individual Cases</div>
+            <ul class="bullets">
+              <li>Responds to personal appeals for financial help.</li>
+              <li>Paid wedding expenses for couples who couldn’t afford celebrations.</li>
+              <li>Covered funeral costs for grieving families.</li>
+              <li>Provided housing for homeless families and cleared debts for those in crisis.</li>
+              <li>Purchased mobility equipment for disabled individuals.</li>
+            </ul>
+
+            <div class="subheading">Ramadan & Emergency Relief</div>
+            <ul class="bullets">
+              <li>Organizes annual Ramadan food distribution, delivering thousands of food packages.</li>
+              <li>Funds iftar meals for poor families during the holy month.</li>
+              <li>Gives zakat (Islamic charity) through mosques for local distribution.</li>
+              <li>Provides disaster relief during fires, floods, and national emergencies.</li>
+            </ul>
+
+            <p>
+              <strong>Estimated charitable giving:</strong> By all accounts, Salah has donated millions of pounds and euros to various causes, much of it quietly and without publicity.
+            </p>
+          </div>
+
+          <!-- Social Issues & Recognition -->
+          <div class="section">
+            <h3>Social Issues, Advocacy & Recognition</h3>
+            <p>
+              Salah uses his global platform to speak up on social issues and to represent Egypt and the Muslim world in a positive, unifying way.
+            </p>
+
+            <div class="accordion">
+              <button type="button" aria-expanded="false">Social Issues & Advocacy</button>
+              <div class="panel">
+                <div class="subheading">Women’s Rights</div>
+                <ul class="bullets">
+                  <li>Has spoken publicly in support of women’s rights in Egypt and worldwide.</li>
+                  <li>Called for an end to harmful practices such as female genital mutilation (FGM).</li>
+                  <li>Supports women’s football in Egypt and celebrates women’s achievements in his public statements.</li>
+                  <li>Frequently features his daughter in public and on social media, normalizing women in public life and challenging traditional gender norms.</li>
+                </ul>
+
+                <div class="subheading">Anti-Discrimination & Inclusion</div>
+                <ul class="bullets">
+                  <li>Acts as a living example countering Islamophobia and anti-Arab prejudice.</li>
+                  <li>Speaks out against racism in football and society.</li>
+                  <li>Promotes tolerance and understanding between cultures.</li>
+                  <li>Advocates for refugee rights and the dignity of displaced people.</li>
+                </ul>
+
+                <div class="subheading">Environment & Peace</div>
+                <ul class="bullets">
+                  <li>Participates in climate change awareness and environmental campaigns.</li>
+                  <li>Supports green initiatives and conservation messages in Egypt.</li>
+                  <li>Consistently promotes messages of peace, unity, and coexistence.</li>
+                  <li>Uses football as a bridge between cultures, representing a positive image of Islam to a global audience.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="accordion">
+              <button type="button" aria-expanded="false">Awards & Humanitarian Recognition</button>
+              <div class="panel">
+                <div class="subheading">Awards & Honours</div>
+                <ul class="bullets">
+                  <li>Named to <strong>Time Magazine’s 100 Most Influential People</strong> (2018).</li>
+                  <li>Received honorary citizenship of Chechnya for humanitarian work.</li>
+                  <li>Became an Instant Network Schools Ambassador for the Vodafone Foundation.</li>
+                  <li>Included in lists of the world’s most charitable athletes.</li>
+                  <li>Recognized multiple times by the Egyptian government and Gharbia Governorate for his social contributions.</li>
+                </ul>
+
+                <div class="subheading">Advocacy Platforms</div>
+                <ul class="bullets">
+                  <li>Supports UNICEF and WHO campaigns.</li>
+                  <li>Works alongside Egyptian health initiatives to promote public welfare.</li>
+                  <li>Backs UNESCO and other education-focused programs.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Impact on Society -->
+          <div class="section">
+            <h3>Impact on Egyptian Society</h3>
+            <p>
+              Salah’s philanthropy has reshaped not just his village, but how many people in Egypt think about success, responsibility, and giving back.
+            </p>
+
+            <div class="subheading">Transforming Nagrig</div>
+            <ul class="bullets">
+              <li>Before: unpaved roads, no sewage system, limited healthcare, basic schools.</li>
+              <li>After: paved roads, modern sewage and water systems, fully equipped medical center, and a state-of-the-art school complex.</li>
+              <li>Quality of life has improved dramatically for residents across generations.</li>
+              <li>Nagrig has become a national model for rural development in Egypt.</li>
+            </ul>
+
+            <div class="subheading">Inspiring a Generation</div>
+            <ul class="bullets">
+              <li>Shows young Egyptians that they can chase global dreams while staying connected to their roots.</li>
+              <li>Encourages the idea that true success includes lifting others up.</li>
+              <li>Embodies values of humility, generosity, and faith that many admire.</li>
+            </ul>
+
+            <p>
+              <strong>National Pride:</strong> Egyptians are proud not only of Salah’s goals and trophies, but of his character.
+              He represents the best of Egyptian culture and Islamic values on the world stage.
+            </p>
+          </div>
+
+          <!-- Foundation & Philosophy -->
+          <div class="section">
+            <h3>Charitable Foundation & Philosophy</h3>
+            <p>
+              To organize and sustain his efforts, Salah supports formal charitable structures alongside his personal giving.
+            </p>
+
+            <div class="subheading">Foundation Work</div>
+            <ul class="bullets">
+              <li>Coordinates community projects with local authorities and NGOs.</li>
+              <li>Ensures transparent distribution of aid and resources.</li>
+              <li>Plans long-term development projects rather than one-off donations.</li>
+              <li>Employs staff to manage ongoing programs and measure impact.</li>
+            </ul>
+
+            <p>
+              <strong>Sustainability Focus:</strong> Schools, medical centers, infrastructure, and youth facilities are designed
+              to provide benefits for decades, not just for a single moment.
+            </p>
+
+            <div class="quote">
+              “I remember what it was like to have nothing. I remember the struggles my family faced.
+              Now that God has blessed me with success, how can I not help others who are facing those same struggles?”
+            </div>
+            <div class="quote-footer">— Mohamed Salah</div>
+          </div>
+
+          <!-- Quiet Generosity -->
+          <div class="section">
+            <h3>Quiet Generosity</h3>
+            <p>
+              One of the most remarkable aspects of Salah’s charity is how often it happens in silence.
+            </p>
+
+            <ul class="bullets">
+              <li>Much of his giving is done anonymously, in line with Islamic teachings about sincere charity.</li>
+              <li>Many stories only become public when thankful recipients share them.</li>
+              <li>Salah rarely seeks attention or headlines for his philanthropy.</li>
+            </ul>
+
+            <div class="quote">
+              “When you do good, don’t seek recognition. Do it because it’s the right thing to do.”
+            </div>
+            <div class="quote-footer">— Salah’s approach to charity</div>
+          </div>
+
+          <!-- Impact Summary -->
+          <div class="section">
+            <h3>Charitable Impact Summary</h3>
+            <div class="stat-grid">
+              <div class="stat-box">
+                <span class="label">School Built</span>
+                <span class="value">Full campus in Nagrig</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Medical Center</span>
+                <span class="value">State-of-the-art facility</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Infrastructure</span>
+                <span class="value">Roads • Sewage • Lighting</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Families Helped</span>
+                <span class="value">Hundreds directly</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Medical Equipment</span>
+                <span class="value">€400k+ donated</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Lives Impacted</span>
+                <span class="value">Tens of thousands</span>
+              </div>
+            </div>
+
+            <p>
+              Salah’s philosophy is simple: <strong>success means little if it doesn’t lift others up.</strong>
+              Through his foundation, personal donations, and everyday acts of kindness, he has become a symbol of compassionate leadership.
+            </p>
+
+            <div class="quote">
+              “Success isn’t about how much money you make, it’s about the difference you make in people’s lives.”
+            </div>
+            <div class="quote-footer">— Mohamed Salah</div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      // Fade sections in on scroll
+      const sections = Array.from(document.querySelectorAll('.section'));
+      const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting){
+            entry.target.classList.add('visible');
+            sectionObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold:0.15 });
+
+      sections.forEach(sec => sectionObserver.observe(sec));
+
+      // Accordion behavior
+      document.querySelectorAll('.accordion').forEach(acc => {
+        const btn = acc.querySelector('button');
+        const panel = acc.querySelector('.panel');
+
+        btn.addEventListener('click', () => {
+          const isOpen = btn.classList.contains('expanded');
+          btn.classList.toggle('expanded', !isOpen);
+          btn.setAttribute('aria-expanded', String(!isOpen));
+
+          if (!isOpen){
+            panel.classList.add('open');
+            panel.style.maxHeight = panel.scrollHeight + 'px';
+          } else {
+            panel.classList.remove('open');
+            panel.style.maxHeight = null;
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

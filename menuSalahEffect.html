@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="title">The "Salah Effect" — Mohamed Salah</title>
+    <meta http-equiv="refresh" content="180;url=index.html">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+      :root{
+        --accent: #92201D;
+        --warm: #e9b872;
+        --sand: #f4e7d8;
+        --bg: linear-gradient(180deg,#050308,#19070b);
+        --muted: #d0c7c5;
+        --shadow: 0 18px 50px rgba(0,0,0,0.6);
+        --card-radius: 18px;
+      }
+
+      html, body{
+        height:100%;
+        margin:0;
+        font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        background:var(--bg);
+        color:#fff;
+      }
+
+      .page{
+        min-height:100vh;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:clamp(18px,4vw,48px);
+      }
+
+      .layout{
+        max-width:clamp(760px, 80vw, 1400px);
+        width:100%;
+        display:grid;
+        grid-template-columns: 1fr minmax(320px, 1.2fr);
+        gap:clamp(12px,2.5vw,36px);
+        align-items:flex-start;
+      }
+
+      /* Hero image */
+      .hero-wrap{
+        position:relative;
+        border-radius:var(--card-radius);
+        overflow:hidden;
+        box-shadow:var(--shadow);
+        border:4px solid rgba(146,32,29,0.22);
+        max-height:60vh;
+      }
+
+      .hero-wrap img{
+        width:100%;
+        height:100%;
+        object-fit:cover;
+        display:block;
+        transform:scale(1.04);
+        transition:transform 600ms cubic-bezier(.2,.9,.3,1), filter 600ms ease;
+        filter:saturate(1.1) contrast(1.05);
+      }
+
+      .hero-wrap::after{
+        content:"";
+        position:absolute;
+        inset:0;
+        background:radial-gradient(circle at top, rgba(0,0,0,0.22), transparent 60%);
+        pointer-events:none;
+      }
+
+      .hero-wrap:hover img{
+        transform:scale(1.08);
+        filter:saturate(1.18) contrast(1.08);
+      }
+
+      /* Content card */
+      .content{
+        padding:24px 26px 26px;
+        background: radial-gradient(circle at top left, rgba(255,255,255,0.12), rgba(10,3,4,0.92));
+        border-radius:var(--card-radius);
+        border:1px solid rgba(255,255,255,0.06);
+        box-shadow:var(--shadow);
+        box-sizing:border-box;
+      }
+
+      .chapter-tag{
+        font-size:0.8rem;
+        text-transform:uppercase;
+        letter-spacing:0.14em;
+        color:var(--warm);
+        margin-bottom:6px;
+        opacity:0.9;
+      }
+
+      h1{
+        margin:0 0 10px;
+        font-size:2.2rem;
+        letter-spacing:0.6px;
+      }
+
+      .lede{
+        color:var(--muted);
+        margin-bottom:18px;
+        font-size:0.95rem;
+        line-height:1.55;
+      }
+
+      /* Mo Salah face back button */
+      .back-face{
+        display:inline-block;
+        width:66px;
+        height:66px;
+        background-image:url("mosalahface.png");
+        background-size:cover;
+        background-position:center;
+        margin-bottom:18px;
+        cursor:pointer;
+
+        border-radius:50%;
+        border:2px solid rgba(255,255,255,0.6);
+        box-shadow:
+          0 0 18px rgba(255,255,255,0.5),
+          0 0 28px rgba(233,184,114,0.6),
+          0 0 40px rgba(146,32,29,0.7);
+
+        animation: faceFloat 2.2s ease-in-out infinite;
+        transition: transform 180ms ease, box-shadow 180ms ease;
+      }
+
+      .back-face:hover{
+        transform: translateY(-4px) scale(1.05);
+        box-shadow:
+          0 0 22px rgba(255,255,255,0.7),
+          0 0 34px rgba(233,184,114,0.9),
+          0 0 48px rgba(146,32,29,0.85);
+      }
+
+      .back-face:active{
+        transform: scale(0.95);
+      }
+
+      @keyframes faceFloat{
+        0%   { transform:translateY(0) scale(1); }
+        25%  { transform:translateY(-3px) scale(1.03); }
+        50%  { transform:translateY(0) scale(1); }
+        75%  { transform:translateY(2px) scale(1.02); }
+        100% { transform:translateY(0) scale(1); }
+      }
+
+      /* Sections */
+      .section{
+        background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.45));
+        border-radius:12px;
+        padding:18px 16px 16px;
+        margin-bottom:16px;
+        border-left:6px solid rgba(146,32,29,0.24);
+        opacity:0;
+        transform:translateY(12px);
+        transition:opacity 450ms ease, transform 450ms ease;
+      }
+
+      .section.visible{
+        opacity:1;
+        transform:translateY(0);
+      }
+
+      .section h3{
+        margin:0 0 6px;
+        color:var(--accent);
+        font-size:1.05rem;
+      }
+
+      .section p{
+        margin:6px 0;
+        font-size:0.95rem;
+        line-height:1.6;
+      }
+
+      .subheading{
+        font-size:0.95rem;
+        margin-top:10px;
+        margin-bottom:4px;
+        font-weight:700;
+        color:var(--warm);
+        text-transform:uppercase;
+        letter-spacing:0.08em;
+      }
+
+      ul.bullets{
+        margin:4px 0 8px 18px;
+        padding:0;
+        font-size:0.95rem;
+      }
+
+      ul.bullets li{
+        margin-bottom:4px;
+      }
+
+      /* stat grid */
+      .stat-grid{
+        display:flex;
+        flex-wrap:wrap;
+        gap:10px;
+        margin:10px 0 8px;
+      }
+
+      .stat-box{
+        flex:1 1 130px;
+        min-width:130px;
+        background:rgba(0,0,0,0.55);
+        border-radius:10px;
+        padding:8px 10px;
+        border:1px solid rgba(255,255,255,0.1);
+      }
+
+      .stat-box span.label{
+        font-size:0.8rem;
+        text-transform:uppercase;
+        letter-spacing:0.09em;
+        color:var(--muted);
+        display:block;
+        margin-bottom:2px;
+      }
+
+      .stat-box span.value{
+        font-size:1.05rem;
+        font-weight:700;
+        color:var(--warm);
+      }
+
+      /* Accordion */
+      .accordion{
+        margin-top:10px;
+        border-radius:10px;
+        overflow:hidden;
+        border:1px solid rgba(255,255,255,0.12);
+        background:rgba(0,0,0,0.35);
+      }
+
+      .accordion button{
+        width:100%;
+        background:transparent;
+        border:0;
+        padding:10px 12px;
+        text-align:left;
+        font-weight:600;
+        cursor:pointer;
+        color:#fff;
+        position:relative;
+        font-size:0.93rem;
+      }
+
+      .accordion button::after{
+        content:'';
+        position:absolute;
+        right:12px;
+        top:50%;
+        width:9px;
+        height:9px;
+        border-right:2px solid #fff;
+        border-bottom:2px solid #fff;
+        transform:translateY(-50%) rotate(45deg);
+        transition:transform 260ms ease;
+      }
+
+      .accordion button.expanded::after{
+        transform:translateY(-50%) rotate(225deg);
+      }
+
+      .panel{
+        max-height:0;
+        overflow:hidden;
+        opacity:0;
+        transition:max-height 360ms ease, opacity 240ms ease;
+        padding:0 12px 0;
+        font-size:0.92rem;
+      }
+
+      .panel.open{
+        opacity:1;
+        padding-bottom:10px;
+      }
+
+      .panel p{
+        margin:6px 0;
+        line-height:1.55;
+      }
+
+      .quote{
+        font-style:italic;
+        border-left:4px solid rgba(233,184,114,0.8);
+        padding-left:10px;
+        margin-top:8px;
+      }
+
+      .quote-footer{
+        margin-top:4px;
+        font-size:0.85rem;
+        color:var(--muted);
+      }
+
+      @media (max-width:1000px){
+        .layout{
+          grid-template-columns:1fr;
+        }
+        .hero-wrap{
+          order:-1;
+        }
+      }
+
+      @media (orientation:portrait){
+        .page{
+          padding:18px;
+          align-items:flex-start;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+      <div class="layout">
+
+        <!-- HERO IMAGE -->
+        <div class="hero-wrap" aria-hidden="true">
+          <!-- put theeffect.jpg in the same folder -->
+          <img src="theeffect.jpg" alt="Mohamed Salah celebrating at Anfield" onerror="this.style.opacity=0.08;">
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <main class="content" id="mainContent">
+          <a class="back-face" href="menuHome.html" title="Back to Home" data-i18n="back"></a>
+
+          <div class="chapter-tag">Chapter 4 • The "Salah Effect"</div>
+          <h1>The "Salah Effect"</h1>
+
+          <div class="lede">
+            The “Salah Effect” is a documented social phenomenon: Mohamed Salah’s time at Liverpool has
+            measurably reduced Islamophobia and hate crimes in and around the city. His goals didn’t just
+            win matches — they changed minds.
+          </div>
+
+          <!-- Overview / Study -->
+          <div class="section">
+            <h3>What Is the Salah Effect?</h3>
+            <p>
+              Researchers found that Salah’s presence in the Premier League, especially at Liverpool,
+              coincided with a sharp decline in anti-Muslim hate crimes and prejudiced language.
+              His success became a powerful, real-world example of how one athlete can shift social attitudes.
+            </p>
+
+            <div class="subheading">Stanford University Research Study</div>
+            <p>
+              In 2019, a Stanford research team analyzed hate crime statistics and millions of tweets to measure
+              Salah’s impact on prejudice in the UK, focusing on Merseyside (the Liverpool region).
+            </p>
+
+            <div class="stat-grid">
+              <div class="stat-box">
+                <span class="label">Hate Crimes</span>
+                <span class="value">18.9% ↓</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Elsewhere in England</span>
+                <span class="value">7.8% ↑</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Islamophobic Incidents</span>
+                <span class="value">16% ↓</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Tweets Analyzed</span>
+                <span class="value">15M+</span>
+              </div>
+            </div>
+
+            <ul class="bullets">
+              <li>Compared Merseyside to the rest of England from 2017–2019.</li>
+              <li>Examined more than 15 million tweets from UK football fans.</li>
+              <li>Controlled for demographics and socioeconomic factors.</li>
+              <li>Found Liverpool fans were <strong>18.9% less likely</strong> to post anti-Muslim tweets.</li>
+            </ul>
+
+            <p>
+              The results were statistically significant even after controlling for other variables,
+              and the effect grew stronger over time as Salah’s success continued.
+            </p>
+
+            <div class="quote">
+              “Positive exposure to an exceptional Muslim like Salah reduced prejudice and made Liverpool
+              fans significantly less likely to engage in anti-Muslim rhetoric or behavior.”
+            </div>
+            <div class="quote-footer">— Summary of the Stanford researchers’ conclusion</div>
+          </div>
+
+          <!-- Social media & discourse -->
+          <div class="section">
+            <h3>Social Media & Public Discourse</h3>
+            <p>
+              Online, the Salah Effect showed up clearly in how fans talked about Muslims and Islam.
+            </p>
+
+            <div class="subheading">Twitter & Fan Culture</div>
+            <ul class="bullets">
+              <li>Marked decrease in Islamophobic language among Liverpool supporters.</li>
+              <li>Increase in positive mentions of Islam and Muslims.</li>
+              <li>Fans began <strong>defending</strong> Salah and Muslims when others posted hate speech.</li>
+              <li>Salah’s faith and Egyptian identity became part of Liverpool’s story, not a target.</li>
+            </ul>
+
+            <p>
+              The famous terrace chant — “<em>Mo Salah, Mo Salah, running down the wing… Egyptian King</em>”
+              — turned his nationality and faith into something celebrated, not feared.
+            </p>
+
+            <div class="quote">
+              “Before Salah, I’ll admit I had some ignorant views about Muslims. Watching him every week,
+              seeing how humble and professional he is, completely changed my perspective.”
+            </div>
+            <div class="quote-footer">— Anonymous Liverpool fan survey response</div>
+          </div>
+
+          <!-- Contact theory -->
+          <div class="section">
+            <h3>The Psychology Behind It: Contact Theory</h3>
+            <p>
+              The Salah Effect is a textbook example of <strong>Contact Theory</strong> — the idea that
+              positive, meaningful contact with members of an “outgroup” can reduce prejudice.
+            </p>
+
+            <div class="subheading">How It Worked with Salah</div>
+            <ul class="bullets">
+              <li><strong>Identification:</strong> Liverpool fans saw Salah as “their” player.</li>
+              <li><strong>Excellence:</strong> His world-class performances demanded attention and respect.</li>
+              <li><strong>Visible Muslim identity:</strong> He prayed on the pitch and openly observed Ramadan.</li>
+              <li><strong>Positive association:</strong> Joy from his goals became tied to his Muslim identity.</li>
+              <li><strong>In-group inclusion:</strong> He became “one of us” — a Liverpool legend.</li>
+            </ul>
+
+            <p>
+              The good feelings fans had for Salah didn’t stay limited to him. They began to
+              generalize, softening attitudes toward Muslims and Arabs more broadly.
+            </p>
+
+            <div class="quote">
+              “The Salah Effect shows that prejudice isn’t fixed. When people admire someone from a group
+              they once distrusted, stereotypes can break down.”
+            </div>
+            <div class="quote-footer">— Social psychology perspective</div>
+          </div>
+
+          <!-- Real-world stories -->
+          <div class="section">
+            <h3>Real-World Stories from Liverpool</h3>
+            <p>
+              The numbers match what many people in Liverpool describe experiencing in their daily lives.
+            </p>
+
+            <div class="subheading">Muslim Community Experiences</div>
+            <ul class="bullets">
+              <li>Muslim residents reported feeling more welcomed and accepted in the city.</li>
+              <li>Community leaders noted fewer harassment and hate incidents.</li>
+              <li>Local mosques experienced more respectful curiosity instead of hostility.</li>
+              <li>Muslim children faced less bullying in schools.</li>
+            </ul>
+
+            <div class="subheading">Matchday & Ramadan Moments</div>
+            <ul class="bullets">
+              <li>Fans who once laughed at stereotypes now proudly wear Salah shirts and sing chants about the “Egyptian King.”</li>
+              <li>During Ramadan, fans learned about fasting and respected Salah’s religious practice.</li>
+              <li>Liverpool supporters frequently call out Islamophobic comments from rival fans online.</li>
+            </ul>
+
+            <div class="quote">
+              “My children used to dread wearing hijab to school. Now other kids think it’s cool because of Salah.”
+            </div>
+            <div class="quote-footer">— Liverpool Muslim parent</div>
+          </div>
+
+          <!-- Broader cultural impact / what makes him different -->
+          <div class="section">
+            <h3>Why Salah’s Impact Is Unique</h3>
+            <p>
+              Other Muslim players have starred in Europe, but Salah’s combination of talent, visibility,
+              and timing created a uniquely powerful effect.
+            </p>
+
+            <div class="subheading">What Sets Him Apart</div>
+            <ul class="bullets">
+              <li><strong>Elite, consistent performance</strong> at the very top level for years.</li>
+              <li><strong>Open, visible faith:</strong> sujood (prayer) celebrations, Ramadan fasting.</li>
+              <li><strong>Humble, generous character</strong> that clashes with negative stereotypes.</li>
+              <li><strong>Massive popularity</strong> in a global league at a historic club.</li>
+              <li><strong>Political context:</strong> He rose during a period of rising Islamophobia in the UK.</li>
+            </ul>
+
+            <p>
+              Together, these factors made Salah not just a star, but a symbol — someone who quietly
+              rewrote what many people thought a Muslim, Arab, Egyptian man could be.
+            </p>
+          </div>
+
+          <!-- Expert / limitations as accordions -->
+          <div class="section">
+            <h3>What Experts Say & Why It Still Has Limits</h3>
+
+            <div class="accordion">
+              <button type="button" aria-expanded="false">Academic & Expert Views</button>
+              <div class="panel">
+                <p>
+                  Stanford researchers argued that Salah has done more to fight Islamophobia in Britain
+                  than many formal campaigns, simply by being excellent, visible, and unapologetically himself.
+                </p>
+                <p>
+                  Social psychologists highlight the Salah Effect as one of the clearest, real-world examples
+                  of contact theory in action. Sports sociologists see it as proof that football can
+                  be a powerful tool for social cohesion.
+                </p>
+              </div>
+            </div>
+
+            <div class="accordion">
+              <button type="button" aria-expanded="false">Important Limitations</button>
+              <div class="panel">
+                <ul class="bullets">
+                  <li>The effect is strongest in Liverpool and among football fans.</li>
+                  <li>It doesn’t erase all prejudice or fix institutional discrimination.</li>
+                  <li>Some people treat Salah as an “exception,” which can create a “good Muslim vs bad Muslim” narrative.</li>
+                  <li>His influence may fade if he leaves or his visibility drops.</li>
+                </ul>
+                <p>
+                  The Salah Effect is a powerful starting point, but not the full solution. Policy,
+                  education, and anti-racism work still matter.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Legacy / big picture -->
+          <div class="section">
+            <h3>Legacy & The Bigger Picture</h3>
+            <p>
+              A generation of fans is growing up with Mohamed Salah as their hero — a proud Muslim who scores
+              in Champions League finals and bows in prayer on the same pitch.
+            </p>
+
+            <ul class="bullets">
+              <li>Attitude shifts built over years may last long after his playing career ends.</li>
+              <li>His success has inspired clubs, leagues, and educators to rethink how representation works.</li>
+              <li>The Salah Effect is now cited in research papers, diversity trainings, and policy discussions.</li>
+            </ul>
+
+            <p>
+              It shows that sometimes, the most powerful form of activism is simply being excellent,
+              staying authentic, and letting the world watch.
+            </p>
+          </div>
+
+          <!-- Numbers summary -->
+          <div class="section">
+            <h3>The Salah Effect — By the Numbers</h3>
+            <div class="stat-grid">
+              <div class="stat-box">
+                <span class="label">Hate Crime Reduction</span>
+                <span class="value">18.9% ↓</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Islamophobic Incidents</span>
+                <span class="value">16% ↓</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Tweets Analyzed</span>
+                <span class="value">15M+</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Study Period</span>
+                <span class="value">2017–2019</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Anti-Muslim Tweets</span>
+                <span class="value">18.9% ↓</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Location</span>
+                <span class="value">Merseyside, UK</span>
+              </div>
+            </div>
+
+            <p>
+              These numbers don’t just tell a sports story — they show how a single player can help reshape
+              how an entire city talks, thinks, and behaves toward a marginalized group.
+            </p>
+          </div>
+
+          <!-- Salah quote -->
+          <div class="section">
+            <h3>In Salah’s Own Words</h3>
+            <div class="quote">
+              “I don’t want to be a good Muslim player. I want to be a good player, and Muslim.
+              I don’t go around telling everyone I’m Muslim and that I’m fasting. I just try to do my
+              best and let my actions speak.”
+            </div>
+            <div class="quote-footer">
+              — Mohamed Salah, on representation and identity
+            </div>
+
+            <p style="margin-top:10px;">
+              Whether he’s scoring at Anfield or walking through Liverpool with his family, Salah’s
+              quiet consistency has become one of the most powerful arguments against prejudice in
+              modern football.
+            </p>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      // Fade-in sections on scroll
+      const sections = Array.from(document.querySelectorAll('.section'));
+      const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting){
+            entry.target.classList.add('visible');
+            sectionObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold:0.15 });
+
+      sections.forEach(sec => sectionObserver.observe(sec));
+
+      // Accordion behavior
+      document.querySelectorAll('.accordion').forEach(acc => {
+        const btn = acc.querySelector('button');
+        const panel = acc.querySelector('.panel');
+
+        btn.addEventListener('click', () => {
+          const isOpen = btn.classList.contains('expanded');
+          btn.classList.toggle('expanded', !isOpen);
+          btn.setAttribute('aria-expanded', String(!isOpen));
+
+          if (!isOpen){
+            panel.classList.add('open');
+            panel.style.maxHeight = panel.scrollHeight + 'px';
+          } else {
+            panel.classList.remove('open');
+            panel.style.maxHeight = null;
+          }
+        });
+      });
+    </script>
+    <script>
+      // Shared language + color-mode persistence and page-level translations
+      (function(){
+        const pageTranslations = {
+          en: { back: '← Back to Home', title: 'The "Salah Effect"' },
+          es: { back: '← Volver al Inicio', title: 'El "Efecto Salah"' },
+          ar: { back: '← العودة إلى القائمة', title: 'تأثير صلاح' },
+          zh: { back: '← 返回主頁', title: '薩拉赫效應' }
+        };
+
+        function applySavedLang(){
+          try{ const code = localStorage.getItem('siteLang') || 'en'; applyLangToPage(code); }
+          catch(e){}
+        }
+
+        function applyLangToPage(code){
+          const map = pageTranslations[code] || pageTranslations.en;
+          document.querySelectorAll('[data-i18n]').forEach(el=>{
+            const key = el.getAttribute('data-i18n');
+            if (map[key]) el.textContent = map[key];
+            if (code === 'ar') document.documentElement.setAttribute('dir','rtl');
+            else document.documentElement.setAttribute('dir','ltr');
+          });
+        }
+
+        function applySavedColorMode(){
+          try{ const m = localStorage.getItem('colorMode'); if (m) document.body.classList.add(m); }
+          catch(e){}
+        }
+
+        applySavedLang();
+        applySavedColorMode();
+      })();
+    </script>
+  </body>
+</html>

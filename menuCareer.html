@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="title">Career — Mohamed Salah</title>
+    <meta http-equiv="refresh" content="180;url=index.html">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+      :root{
+        --accent: #92201D;
+        --warm: #e9b872;
+        --sand: #f4e7d8;
+        --bg: linear-gradient(180deg,#070304,#1b0907);
+        --muted: #d0c7c5;
+        --shadow: 0 18px 50px rgba(0,0,0,0.6);
+
+        --card-radius: 18px;
+      }
+
+      html, body{
+        height:100%;
+        margin:0;
+        font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        background:var(--bg);
+        color:#fff;
+      }
+
+      .page{
+        min-height:100vh;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:clamp(18px,4vw,48px);
+      }
+
+      .layout{
+        max-width:clamp(760px, 80vw, 1400px);
+        width:100%;
+        display:grid;
+        grid-template-columns: 1fr minmax(320px, 1.2fr);
+        gap:clamp(12px,2.5vw,36px);
+        align-items:flex-start;
+      }
+
+      /* Hero image */
+      .hero-wrap{
+        position:relative;
+        border-radius:var(--card-radius);
+        overflow:hidden;
+        box-shadow:var(--shadow);
+        border:4px solid rgba(146,32,29,0.12);
+        max-height:60vh;
+      }
+
+      .hero-wrap img{
+        width:100%;
+        height:100%;
+        object-fit:cover;
+        display:block;
+        transform:scale(1.02);
+        transition:transform 600ms cubic-bezier(.2,.9,.3,1), filter 600ms ease;
+        filter:saturate(1.05) contrast(1.04);
+      }
+
+      .hero-wrap::after{
+        content:"";
+        position:absolute;
+        inset:0;
+        background:radial-gradient(circle at top, rgba(0,0,0,0.18), transparent 55%);
+        pointer-events:none;
+      }
+
+      .hero-wrap:hover img{
+        transform:scale(1.06);
+        filter:saturate(1.14) contrast(1.06);
+      }
+
+      /* Content card */
+      .content{
+        padding:24px 26px 26px;
+        background: radial-gradient(circle at top left, rgba(255,255,255,0.12), rgba(12,6,6,0.9));
+        border-radius:var(--card-radius);
+        border:1px solid rgba(255,255,255,0.06);
+        box-shadow:var(--shadow);
+        box-sizing:border-box;
+      }
+
+      .chapter-tag{
+        font-size:0.8rem;
+        text-transform:uppercase;
+        letter-spacing:0.14em;
+        color:var(--warm);
+        margin-bottom:6px;
+        opacity:0.9;
+      }
+
+      h1{
+        margin:0 0 10px;
+        font-size:2.2rem;
+        letter-spacing:0.6px;
+      }
+
+      .lede{
+        color:var(--muted);
+        margin-bottom:18px;
+        font-size:0.95rem;
+        line-height:1.55;
+      }
+
+      /* Waving Egyptian flag back button */
+      /* Soccer ball "Back Home" button */
+.back-flag {
+  display:inline-block;
+  width:48px;
+  height:48px;
+  background-image:url("soccerball.png"); /* use this new image */
+  background-size:cover;
+  background-position:center;
+
+  border-radius:50%;              /* make it circular */
+  margin-bottom:18px;
+  cursor:pointer;
+  border:2px solid rgba(255,255,255,0.25);
+
+  /* Glow */
+  box-shadow:
+    0 0 10px rgba(255,255,255,0.5),
+    0 0 18px rgba(255,255,255,0.35),
+    0 0 26px rgba(255,255,255,0.25);
+
+  /* Gentle bobbing animation instead of waving */
+  animation: ballBob 2.4s ease-in-out infinite;
+
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.back-flag:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow:
+    0 0 14px rgba(255,255,255,0.8),
+    0 0 24px rgba(255,255,255,0.6),
+    0 0 32px rgba(255,255,255,0.4);
+}
+
+.back-flag:active {
+  transform: scale(0.95);
+}
+
+/* Bobbing / floating animation */
+@keyframes ballBob {
+  0%   { transform: translateY(0); }
+  25%  { transform: translateY(-3px); }
+  50%  { transform: translateY(0); }
+  75%  { transform: translateY(2px); }
+  100% { transform: translateY(0); }
+}
+
+
+      /* Generic section */
+      .section{
+        background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.4));
+        border-radius:12px;
+        padding:18px 16px 16px;
+        margin-bottom:16px;
+        border-left:6px solid rgba(146,32,29,0.18);
+        opacity:0;
+        transform:translateY(12px);
+        transition:opacity 450ms ease, transform 450ms ease;
+      }
+
+      .section.visible{
+        opacity:1;
+        transform:translateY(0);
+      }
+
+      .section h3{
+        margin:0 0 6px;
+        color:var(--accent);
+        font-size:1.05rem;
+      }
+
+      .section p{
+        margin:6px 0;
+        font-size:0.95rem;
+        line-height:1.6;
+      }
+
+      .section strong{
+        color:#fff;
+      }
+
+      /* overall career stat row */
+      .career-stats-row{
+        display:flex;
+        flex-wrap:wrap;
+        gap:10px;
+        margin:10px 0 6px;
+      }
+
+      .stat-pill{
+        flex:1 1 120px;
+        min-width:120px;
+        background:rgba(0,0,0,0.45);
+        border-radius:999px;
+        padding:8px 12px;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        border:1px solid rgba(255,255,255,0.08);
+        font-size:0.85rem;
+      }
+
+      .stat-pill span.label{
+        text-transform:uppercase;
+        letter-spacing:0.08em;
+        color:var(--muted);
+      }
+
+      .stat-pill span.value{
+        font-weight:700;
+        color:var(--warm);
+      }
+
+      /* club stats grid */
+      .club-grid{
+        display:flex;
+        flex-wrap:wrap;
+        gap:10px;
+        margin:10px 0 8px;
+      }
+
+      .stat-box{
+        flex:1 1 130px;
+        min-width:130px;
+        background:rgba(0,0,0,0.55);
+        border-radius:10px;
+        padding:8px 10px;
+        border:1px solid rgba(255,255,255,0.08);
+      }
+
+      .stat-box span.label{
+        font-size:0.8rem;
+        text-transform:uppercase;
+        letter-spacing:0.09em;
+        color:var(--muted);
+        display:block;
+        margin-bottom:2px;
+      }
+
+      .stat-box span.value{
+        font-size:1.05rem;
+        font-weight:700;
+        color:var(--warm);
+      }
+
+      .club-tagline{
+        font-size:0.86rem;
+        color:var(--muted);
+        margin-bottom:6px;
+        text-transform:uppercase;
+        letter-spacing:0.12em;
+      }
+
+      .subheading{
+        font-size:0.95rem;
+        margin-top:10px;
+        margin-bottom:4px;
+        font-weight:700;
+        color:var(--warm);
+        text-transform:uppercase;
+        letter-spacing:0.08em;
+      }
+
+      ul.bullets{
+        margin:4px 0 8px 18px;
+        padding:0;
+        font-size:0.95rem;
+      }
+
+      ul.bullets li{
+        margin-bottom:4px;
+      }
+
+      /* Liverpool seasons accordion */
+      .accordion{
+        margin-top:10px;
+        border-radius:10px;
+        overflow:hidden;
+        border:1px solid rgba(255,255,255,0.12);
+        background:rgba(0,0,0,0.4);
+      }
+
+      .accordion button{
+        width:100%;
+        background:transparent;
+        border:0;
+        padding:10px 12px;
+        text-align:left;
+        font-weight:600;
+        cursor:pointer;
+        color:#fff;
+        position:relative;
+        font-size:0.93rem;
+      }
+
+      .accordion button::after{
+        content:'';
+        position:absolute;
+        right:12px;
+        top:50%;
+        width:9px;
+        height:9px;
+        border-right:2px solid #fff;
+        border-bottom:2px solid #fff;
+        transform:translateY(-50%) rotate(45deg);
+        transition:transform 260ms ease;
+      }
+
+      .accordion button.expanded::after{
+        transform:translateY(-50%) rotate(225deg);
+      }
+
+      .panel{
+        max-height:0;
+        overflow:hidden;
+        opacity:0;
+        transition:max-height 360ms ease, opacity 240ms ease;
+        padding:0 12px 0;
+        font-size:0.92rem;
+      }
+
+      .panel.open{
+        opacity:1;
+        padding-bottom:10px;
+      }
+
+      .panel p{
+        margin:6px 0;
+        line-height:1.55;
+      }
+
+      /* Quote */
+      .quote{
+        font-style:italic;
+        border-left:4px solid rgba(233,184,114,0.8);
+        padding-left:10px;
+        margin-top:8px;
+      }
+
+      .quote-footer{
+        margin-top:4px;
+        font-size:0.85rem;
+        color:var(--muted);
+      }
+
+      /* Responsive */
+      @media (max-width:1000px){
+        .layout{
+          grid-template-columns:1fr;
+        }
+        .hero-wrap{
+          order:-1;
+        }
+      }
+
+      @media (orientation:portrait){
+        .page{
+          padding:18px;
+          align-items:flex-start;
+        }
+      }
+  /* Remove accidental text highlights and ensure selection uses warm accent */
+  mark{background:transparent;color:inherit;padding:0}
+  ::selection{background: rgba(233,184,114,0.25); color: #fff}
+  /* Ensure paragraph and headings don't get black block backgrounds */
+  .content h1, .content p, .content h3, .section p, .section h3{background:transparent}
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+      <div class="layout">
+
+        <!-- HERO IMAGE -->
+        <div class="hero-wrap" aria-hidden="true">
+          <!-- Replace with your actual image filename if needed -->
+          <img src="celebration.jpeg" alt="Mohamed Salah during his professional career" onerror="this.style.opacity=0.08;">
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <main class="content" id="mainContent">
+          <a class="back-flag" href="menuHome.html" title="Back to Home" data-i18n="back"></a>
+
+          <div class="chapter-tag">Chapter 2 • Professional Career</div>
+          <h1>Professional Career</h1>
+
+          <div class="lede">
+            From a promising teenager in Egypt to one of the greatest forwards in modern football, 
+            Mohamed Salah’s career spans multiple clubs, leagues, and unforgettable moments on both 
+            the club and international stage.
+          </div>
+
+          <!-- Overall career snapshot -->
+          <div class="section">
+            <h3>Career Snapshot (as of 2024)</h3>
+            <div class="career-stats-row">
+              <div class="stat-pill">
+                <span class="label">Total Club Appearances</span>
+                <span class="value">650+</span>
+              </div>
+              <div class="stat-pill">
+                <span class="label">Total Club Goals</span>
+                <span class="value">300+</span>
+              </div>
+              <div class="stat-pill">
+                <span class="label">Total Assists</span>
+                <span class="value">150+</span>
+              </div>
+              <div class="stat-pill">
+                <span class="label">Major Trophies</span>
+                <span class="value">12+</span>
+              </div>
+            </div>
+            <div class="career-stats-row">
+              <div class="stat-pill">
+                <span class="label">Golden Boots</span>
+                <span class="value">3</span>
+              </div>
+              <div class="stat-pill">
+                <span class="label">PFA Player of the Year</span>
+                <span class="value">2</span>
+              </div>
+            </div>
+            <p>
+              Across Egypt, Switzerland, England, and Italy, Salah has evolved from a raw winger into a 
+              complete forward, breaking records and redefining what it means to be a modern attacker.
+            </p>
+          </div>
+
+          <!-- El Mokawloon -->
+          <div class="section">
+            <div class="club-tagline">Professional Debut • Egypt</div>
+            <h3>El Mokawloon SC (2010–2012)</h3>
+            <p><strong>The Beginning:</strong> Mohamed’s professional career began at age 18 with Egyptian club El Mokawloon SC (Arab Contractors). Here he transitioned from promising youth prospect to professional footballer.</p>
+
+            <div class="club-grid">
+              <div class="stat-box">
+                <span class="label">Appearances</span>
+                <span class="value">41</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Goals</span>
+                <span class="value">11</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Years</span>
+                <span class="value">2010–2012</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Position</span>
+                <span class="value">Winger</span>
+              </div>
+            </div>
+
+            <div class="subheading">Key Achievements</div>
+            <ul class="bullets">
+              <li>Established himself as one of Egypt’s most exciting young talents.</li>
+              <li>Caught the attention of FC Basel scouts.</li>
+              <li>Helped El Mokawloon compete strongly in the Egyptian Premier League.</li>
+              <li>Earned a place in the Egypt U-23 squad.</li>
+            </ul>
+
+            <p><strong>Impact:</strong> His explosive pace, direct dribbling, and goal threat in the Egyptian league made it clear he was ready for European football.</p>
+          </div>
+
+          <!-- Basel -->
+          <div class="section">
+            <div class="club-tagline">First Step in Europe • Switzerland</div>
+            <h3>FC Basel (2012–2014)</h3>
+            <p><strong>European Breakthrough:</strong> In April 2012, Salah signed for Swiss club FC Basel for approximately €2.5 million — his first move to Europe, and a transformative step.</p>
+
+            <div class="club-grid">
+              <div class="stat-box">
+                <span class="label">Appearances</span>
+                <span class="value">79</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Goals</span>
+                <span class="value">20</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Assists</span>
+                <span class="value">15</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Trophies</span>
+                <span class="value">3</span>
+              </div>
+            </div>
+
+            <div class="subheading">Major Honours</div>
+            <ul class="bullets">
+              <li>Swiss Super League: <strong>2012–13</strong>, <strong>2013–14</strong></li>
+              <li>Uhren Cup: <strong>2013</strong></li>
+              <li>Regular UEFA Champions League appearances, including goals against Chelsea and others.</li>
+            </ul>
+
+            <div class="subheading">Notable Performances</div>
+            <ul class="bullets">
+              <li>Scored against Chelsea in European competition, putting himself on the radar of major clubs.</li>
+              <li>Scored against Tottenham Hotspur in the Europa League.</li>
+              <li>Named Swiss Super League Player of the Month multiple times.</li>
+              <li>Formed a dangerous attacking partnership with Marco Streller.</li>
+            </ul>
+
+            <p><strong>Development:</strong> At Basel, Salah added tactical discipline, refined his finishing, and gained crucial Champions League experience — all of which attracted interest from Chelsea.</p>
+          </div>
+
+          <!-- Chelsea -->
+          <div class="section">
+            <div class="club-tagline">First Premier League Spell • England</div>
+            <h3>Chelsea FC (2014–2016)</h3>
+            <p><strong>Premier League Move:</strong> In January 2014, Chelsea signed Mohamed Salah for around £11 million. It was a dream move, but his time at Stamford Bridge was marked by limited opportunities.</p>
+
+            <div class="club-grid">
+              <div class="stat-box">
+                <span class="label">Appearances</span>
+                <span class="value">19</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Goals</span>
+                <span class="value">2</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Manager</span>
+                <span class="value">José Mourinho</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">League Titles</span>
+                <span class="value">1</span>
+              </div>
+            </div>
+
+            <div class="subheading">Honours</div>
+            <ul class="bullets">
+              <li>Premier League: <strong>2014–15</strong></li>
+              <li>League Cup: <strong>2014–15</strong></li>
+            </ul>
+
+            <p><strong>The Struggle:</strong> Salah made only 13 Premier League appearances, mostly from the bench. This spell is often viewed as a setback, but it fueled his determination to prove himself elsewhere.</p>
+            <p><strong>Important Note:</strong> Though his Chelsea career looked unsuccessful on paper, it gave him early exposure to the Premier League and taught him resilience — lessons that would be crucial when he returned to England with Liverpool.</p>
+          </div>
+
+          <!-- Fiorentina -->
+          <div class="section">
+            <div class="club-tagline">Rebirth in Serie A • Italy</div>
+            <h3>Fiorentina (Loan, 2015)</h3>
+            <p><strong>Renaissance in Italy:</strong> In February 2015, Salah joined Fiorentina on loan. The move reignited his career and reminded the football world of his talent.</p>
+
+            <div class="club-grid">
+              <div class="stat-box">
+                <span class="label">Appearances</span>
+                <span class="value">26</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Goals</span>
+                <span class="value">9</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Assists</span>
+                <span class="value">3</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Loan Period</span>
+                <span class="value">6 months</span>
+              </div>
+            </div>
+
+            <div class="subheading">Key Highlights</div>
+            <ul class="bullets">
+              <li>6 goals in 16 Serie A appearances.</li>
+              <li>Standout performances against top sides, including Juventus.</li>
+              <li>Adapted quickly to Italian tactical football.</li>
+              <li>Fiorentina were eager to make the move permanent.</li>
+            </ul>
+
+            <p><strong>Impact:</strong> This successful spell proved Salah could thrive at the highest level and convinced Roma to pursue him next.</p>
+          </div>
+
+          <!-- Roma -->
+          <div class="section">
+            <div class="club-tagline">Rising Star • Italy</div>
+            <h3>AS Roma (2015–2017)</h3>
+            <p><strong>Becoming a Star:</strong> In August 2015, Roma signed Salah on an initial loan with an obligation to buy. In Rome, he emerged as a world-class attacker.</p>
+
+            <div class="club-grid">
+              <div class="stat-box">
+                <span class="label">Appearances</span>
+                <span class="value">83</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Goals</span>
+                <span class="value">34</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Assists</span>
+                <span class="value">25</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Transfer Fee</span>
+                <span class="value">€15m</span>
+              </div>
+            </div>
+
+            <div class="subheading">2015–16 Season</div>
+            <ul class="bullets">
+              <li>14 goals in 34 Serie A appearances.</li>
+              <li>5 goals in 9 Europa League matches.</li>
+              <li>Helped Roma finish 3rd in Serie A.</li>
+            </ul>
+
+            <div class="subheading">2016–17 Season</div>
+            <ul class="bullets">
+              <li>15 goals in 31 Serie A matches.</li>
+              <li>11 assists, creating chance after chance for teammates.</li>
+              <li>Named Roma’s Player of the Season.</li>
+              <li>Became a fan favorite at Stadio Olimpico.</li>
+            </ul>
+
+            <div class="subheading">Notable Achievements</div>
+            <ul class="bullets">
+              <li>Finished joint 2nd in Serie A scoring in 2016–17 (15 goals).</li>
+              <li>Won Roma Goal of the Season.</li>
+              <li>Formed a lethal partnership with Edin Džeko.</li>
+              <li>Scored against giants such as Barcelona and Juventus.</li>
+            </ul>
+
+            <p><strong>Legacy:</strong> Roma fans still adore Salah. His rise in Italy convinced Liverpool to spend around €42 million to bring him back to the Premier League in 2017.</p>
+          </div>
+
+          <!-- Liverpool -->
+          <div class="section">
+            <div class="club-tagline">The Egyptian King • England</div>
+            <h3>Liverpool FC (2017–Present)</h3>
+            <p><strong>Legendary Status:</strong> On 22 June 2017, Liverpool signed Salah for a then club-record fee. What followed has been one of the greatest individual careers in Premier League history.</p>
+
+            <div class="club-grid">
+              <div class="stat-box">
+                <span class="label">Appearances</span>
+                <span class="value">350+</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Goals</span>
+                <span class="value">210+</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Assists</span>
+                <span class="value">90+</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Trophies</span>
+                <span class="value">7+</span>
+              </div>
+            </div>
+
+            <!-- Season breakdown accordions -->
+            <div class="accordion">
+              <button type="button" aria-expanded="false">2017–18 • The Explosion</button>
+              <div class="panel">
+                <p><strong>Premier League:</strong> 32 goals in 36 appearances — broke the record for a 38-game season and won the Golden Boot.</p>
+                <p><strong>Champions League:</strong> 10 goals, including crucial strikes against Roma in the semi-final.</p>
+                <p><strong>Total:</strong> 44 goals in 52 games, the greatest debut season in Liverpool history.</p>
+                <p><strong>Awards:</strong> PFA Players’ Player of the Year, FWA Footballer of the Year, Premier League Player of the Season, Golden Boot.</p>
+                <p>Helped Liverpool reach the Champions League Final, though injury in the final vs Real Madrid cut his night short.</p>
+              </div>
+            </div>
+
+            <div class="accordion">
+              <button type="button" aria-expanded="false">2018–19 • European Glory</button>
+              <div class="panel">
+                <p><strong>Premier League:</strong> 22 goals, part of a 97-point season that finished 2nd by a single point.</p>
+                <p><strong>Champions League:</strong> Scored 4 goals, including the opening penalty in the final vs Tottenham.</p>
+                <p><strong>Honours:</strong> UEFA Champions League winner.</p>
+                <p>Shared the Premier League Golden Boot and shone as part of the iconic front three with Mané and Firmino.</p>
+              </div>
+            </div>
+
+            <div class="accordion">
+              <button type="button" aria-expanded="false">2019–20 • Premier League Champions</button>
+              <div class="panel">
+                <p><strong>Premier League:</strong> 19 goals and 10 assists.</p>
+                <p><strong>Honours:</strong> Premier League, UEFA Super Cup, FIFA Club World Cup.</p>
+                <p>Helped end Liverpool’s 30-year wait for a league title, finishing the season with 99 points.</p>
+              </div>
+            </div>
+
+            <div class="accordion">
+              <button type="button" aria-expanded="false">2020–21 • Carrying the Team</button>
+              <div class="panel">
+                <p>In a season disrupted by injuries to key players like Virgil van Dijk, Salah still scored 22 Premier League goals and 6 in the Champions League, dragging Liverpool to a top-four finish and Champions League qualification.</p>
+              </div>
+            </div>
+
+            <div class="accordion">
+              <button type="button" aria-expanded="false">2021–22 • Quadruple Chase</button>
+              <div class="panel">
+                <p><strong>Premier League:</strong> 23 goals, shared Golden Boot.</p>
+                <p><strong>Honours:</strong> FA Cup and League Cup winner; Champions League finalists once again.</p>
+                <p><strong>Awards:</strong> FWA Footballer of the Year, PFA Players’ Player of the Year.</p>
+                <p>Scored 31 goals in all competitions as Liverpool came within touching distance of an unprecedented quadruple.</p>
+              </div>
+            </div>
+
+            <div class="accordion">
+              <button type="button" aria-expanded="false">2022–23 • Record Breaker</button>
+              <div class="panel">
+                <p>Scored 19 Premier League goals and became Liverpool’s all-time top scorer in the competition.</p>
+                <p>Surpassed Robbie Fowler’s record and reached 200+ goals for the club in all competitions, firmly securing his place among Liverpool’s greatest ever players.</p>
+              </div>
+            </div>
+
+            <div class="accordion">
+              <button type="button" aria-expanded="false">2023–24 & Beyond</button>
+              <div class="panel">
+                <p>Continued to deliver goals and assists under evolving tactical systems, taking on an even greater leadership role in a transitioning Liverpool side.</p>
+              </div>
+            </div>
+
+            <div class="subheading">Liverpool Honours</div>
+            <ul class="bullets">
+              <li>Premier League: <strong>2019–20</strong></li>
+              <li>UEFA Champions League: <strong>2018–19</strong></li>
+              <li>FA Cup: <strong>2021–22</strong></li>
+              <li>EFL Cup: <strong>2021–22</strong>, <strong>2023–24</strong></li>
+              <li>UEFA Super Cup: <strong>2019</strong></li>
+              <li>FIFA Club World Cup: <strong>2019</strong></li>
+              <li>FA Community Shield: <strong>2022</strong></li>
+            </ul>
+
+            <div class="subheading">Individual Records & Achievements at Liverpool</div>
+            <ul class="bullets">
+              <li>Premier League Golden Boot: 2017–18, 2018–19 (shared), 2021–22 (shared).</li>
+              <li>PFA Players’ Player of the Year: 2017–18, 2021–22.</li>
+              <li>FWA Footballer of the Year: 2017–18, 2021–22.</li>
+              <li>Premier League Player of the Season: 2017–18, 2021–22.</li>
+              <li>Multiple-time Liverpool Player of the Year.</li>
+              <li>All-time Premier League top scorer for Liverpool.</li>
+              <li>Fastest Liverpool player to 100 Premier League goals.</li>
+              <li>Most goals in a debut season for the club (44).</li>
+              <li>200+ goals in all competitions for Liverpool.</li>
+            </ul>
+
+            <p><strong>Liverpool Legacy:</strong> Salah is widely regarded as one of the greatest players in Liverpool’s history. Beyond the numbers, he transformed the club’s fortunes, delivered major trophies, and created era-defining memories as the “Egyptian King.”</p>
+          </div>
+
+          <!-- International career -->
+          <div class="section">
+            <div class="club-tagline">National Icon • Egypt</div>
+            <h3>International Career — Egypt National Team</h3>
+            <p><strong>National Hero:</strong> For Egypt, Salah is more than a captain — he is a symbol of pride, hope, and possibility for millions.</p>
+
+            <div class="club-grid">
+              <div class="stat-box">
+                <span class="label">Caps</span>
+                <span class="value">90+</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Goals</span>
+                <span class="value">50+</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Debut</span>
+                <span class="value">2011</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Role</span>
+                <span class="value">Captain</span>
+              </div>
+            </div>
+
+            <div class="subheading">Major Tournaments & Campaigns</div>
+            <ul class="bullets">
+              <li><strong>2012 London Olympics:</strong> Key part of Egypt U-23 side, gaining early international experience.</li>
+              <li><strong>2017 AFCON:</strong> Helped Egypt reach the final, earning praise for his performances.</li>
+              <li><strong>2018 World Cup Qualification:</strong> Scored a dramatic late penalty vs Congo to send Egypt to their first World Cup since 1990.</li>
+              <li><strong>2018 World Cup:</strong> Scored in Russia despite carrying an injury from the Champions League final.</li>
+              <li><strong>2019 AFCON (hosted in Egypt):</strong> Led the team to the Round of 16 under heavy expectations.</li>
+              <li><strong>2021 AFCON:</strong> Inspired Egypt to the final, losing to Senegal on penalties.</li>
+              <li><strong>2022 World Cup Playoff:</strong> Another penalty shootout loss to Senegal, narrowly missing qualification.</li>
+              <li><strong>2023 AFCON & beyond:</strong> Continues to lead Egypt with the aim of delivering a major international trophy.</li>
+            </ul>
+
+            <div class="subheading">International Records</div>
+            <ul class="bullets">
+              <li>Egypt’s all-time top scorer (50+ goals).</li>
+              <li>Most international goals among active Egyptian players.</li>
+              <li>Seven consecutive Egyptian Player of the Year awards (2016–2022).</li>
+            </ul>
+
+            <p><strong>National Impact:</strong> Salah’s success has put Egyptian football firmly on the global map and inspired an entire generation of young players across the country.</p>
+          </div>
+
+          <!-- Playing style & legacy -->
+          <div class="section">
+            <h3>Playing Style Evolution & Legacy</h3>
+            <p><strong>From Winger to Complete Forward:</strong> Salah has evolved significantly throughout his career.</p>
+
+            <ul class="bullets">
+              <li><strong>Positioning:</strong> Began as a traditional right winger, now operates across the front line and in central spaces.</li>
+              <li><strong>Finishing:</strong> Developed into one of the most clinical finishers in world football.</li>
+              <li><strong>Playmaking:</strong> Added creativity and assists, becoming a primary chance-creator as well as scorer.</li>
+              <li><strong>Tactics:</strong> Adapted to multiple systems and managers across different leagues.</li>
+              <li><strong>Leadership:</strong> Emerged as a senior figure and role model at both club and national level.</li>
+            </ul>
+
+            <p><strong>Overall Legacy:</strong> Mohamed Salah is already considered a modern great — a player who has combined elite numbers with iconic moments, cultural impact, and global influence.</p>
+
+            <div class="quote">
+              “I always believed in myself. Even when things were difficult at Chelsea, I knew I was good enough. I just needed the opportunity to prove it.”
+            </div>
+            <div class="quote-footer">— Mohamed Salah</div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      // fade-in sections on scroll
+      const sections = Array.from(document.querySelectorAll('.section'));
+      const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting){
+            entry.target.classList.add('visible');
+            sectionObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold:0.15 });
+
+      sections.forEach(sec => sectionObserver.observe(sec));
+
+      // accordion behavior for Liverpool seasons
+      document.querySelectorAll('.accordion').forEach(acc => {
+        const btn = acc.querySelector('button');
+        const panel = acc.querySelector('.panel');
+
+        btn.addEventListener('click', () => {
+          const isOpen = btn.classList.contains('expanded');
+          btn.classList.toggle('expanded', !isOpen);
+          btn.setAttribute('aria-expanded', String(!isOpen));
+
+          if (!isOpen){
+            panel.classList.add('open');
+            panel.style.maxHeight = panel.scrollHeight + 'px';
+          } else {
+            panel.classList.remove('open');
+            panel.style.maxHeight = null;
+          }
+        });
+      });
+    </script>
+    <script>
+      // Shared language + color-mode persistence and page-level translations
+      (function(){
+        const pageTranslations = {
+          en: { back: '← Back to Home', title: 'Career' },
+          es: { back: '← Volver al Inicio', title: 'Carrera' },
+          ar: { back: '← العودة إلى القائمة', title: 'المسيرة' },
+          zh: { back: '← 返回主頁', title: '職業生涯' }
+        };
+
+        function applySavedLang(){
+          try{ const code = localStorage.getItem('siteLang') || 'en'; applyLangToPage(code); }
+          catch(e){}
+        }
+
+        function applyLangToPage(code){
+          const map = pageTranslations[code] || pageTranslations.en;
+          document.querySelectorAll('[data-i18n]').forEach(el=>{
+            const key = el.getAttribute('data-i18n');
+            if (map[key]) el.textContent = map[key];
+            if (code === 'ar') document.documentElement.setAttribute('dir','rtl');
+            else document.documentElement.setAttribute('dir','ltr');
+          });
+        }
+
+        function applySavedColorMode(){
+          try{ const m = localStorage.getItem('colorMode'); if (m) document.body.classList.add(m); }
+          catch(e){}
+        }
+
+        applySavedLang();
+        applySavedColorMode();
+      })();
+    </script>
+  </body>
+</html>

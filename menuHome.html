@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Menu - Home</title>
+    <meta http-equiv="refresh" content="180;url=index.html">
+    <link rel="stylesheet" href="style.css">
+    <style>
+      /* ===== Base layout ===== */
+      html, body {
+        height: 100%;
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        color: #ffffff;
+        transition: filter 300ms ease;
+        overflow: hidden; /* prevent weird scrollbars on some screens */
+      }
+
+      .bg {
+        position: fixed;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        filter: none;
+        transition: background-image 300ms ease-in-out, transform 400ms ease;
+        will-change: transform;
+      }
+
+      /* subtle parallax on large screens */
+      @media (min-width: 900px) {
+        .bg {
+          transform: scale(1.05);
+        }
+      }
+
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at top, rgba(0,0,0,0.35), rgba(0,0,0,0.8));
+        pointer-events: none;
+      }
+
+      /* ===== Main content centerer ===== */
+      .controls {
+        position: relative;
+        z-index: 10;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+      }
+
+      /* glassmorphism "card" that holds title + buttons */
+      .menu-shell {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.75rem;
+        background: rgba(10, 10, 10, 0.60);
+        border-radius: 24px;
+        padding: 2.5rem 3.25rem;
+        box-shadow:
+          0 22px 55px rgba(0,0,0,0.75),
+          0 0 0 1px rgba(255,255,255,0.08);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        max-width: 960px;
+        width: 100%;
+      }
+
+      /* On very small screens, soften padding & corners */
+      @media (max-width: 700px) {
+        .menu-shell {
+          padding: 1.75rem 1.5rem;
+          border-radius: 18px;
+          gap: 1.25rem;
+        }
+      }
+
+      /* On very wide, short screens (landscape tablets/monitors) */
+      @media (min-aspect-ratio: 4/3) and (min-width: 900px) {
+        .controls {
+          padding-inline: 4rem;
+        }
+        .menu-shell {
+          max-width: 780px;
+        }
+      }
+
+      /* On tall portrait screens, lift content slightly upward */
+      @media (max-aspect-ratio: 3/4) {
+        .controls {
+          align-items: flex-start;
+          padding-top: 3rem;
+        }
+      }
+
+      /* ===== Typography ===== */
+      .title {
+        text-align: center;
+        font-size: clamp(2.1rem, 4vw, 3.4rem);
+        font-weight: 800;
+        margin: 0;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        text-shadow: 0 8px 26px rgba(0,0,0,0.9);
+      }
+
+      .subtitle {
+        margin: 0;
+        text-align: center;
+        font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+        max-width: 36rem;
+        line-height: 1.5;
+        opacity: 0.9;
+      }
+
+      .subtitle span.highlight {
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        font-size: 0.85em;
+        opacity: 0.85;
+      }
+
+      /* ===== Menu buttons ===== */
+      .button-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.25rem 1.75rem;
+        width: 100%;
+      }
+
+      .menu-btn {
+        display: inline-block;
+        background: linear-gradient(135deg, #b52d26, #741714);
+        color: #ffffff;
+        text-decoration: none;
+        border: 0;
+        padding: 0.95rem 1.85rem;
+        font-size: 1.05rem;
+        border-radius: 999px;
+        cursor: pointer;
+        box-shadow: 0 9px 20px rgba(0,0,0,0.45);
+        transition:
+          transform 140ms ease,
+          box-shadow 140ms ease,
+          filter 140ms ease,
+          background 220ms ease;
+        min-width: 170px;
+        text-align: center;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        font-weight: 600;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .menu-btn::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at top left, rgba(255,255,255,0.22), transparent 60%);
+        opacity: 0;
+        transition: opacity 200ms ease;
+      }
+
+      .menu-btn:hover,
+      .menu-btn:focus-visible {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 28px rgba(0,0,0,0.65);
+        filter: brightness(1.06);
+        outline: none;
+      }
+
+      .menu-btn:hover::after,
+      .menu-btn:focus-visible::after {
+        opacity: 1;
+      }
+
+      .menu-btn:active {
+        transform: translateY(0);
+        box-shadow: 0 6px 14px rgba(0,0,0,0.5);
+        filter: brightness(0.96);
+      }
+
+      @media (max-width: 700px) {
+        .button-row {
+          flex-direction: column;
+          align-items: center;
+        }
+        .menu-btn {
+          width: 100%;
+          max-width: 320px;
+          font-size: 1rem;
+        }
+      }
+
+      /* ===== Color blindness toggle ===== */
+      .cb-toggle {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .cb-button {
+        background: rgba(255,255,255,0.92);
+        border: 0;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+      }
+
+      .cb-panel {
+        display: none;
+        gap: 8px;
+        background: rgba(15,15,15,0.93);
+        padding: 8px 10px;
+        border-radius: 16px;
+        box-shadow: 0 10px 28px rgba(0,0,0,0.4);
+        align-items: center;
+      }
+
+      .cb-panel.open {
+        display: inline-flex;
+      }
+
+      .cb-dot {
+        min-width: 34px;
+        min-height: 34px;
+        border-radius: 999px;
+        border: 1px solid rgba(255,255,255,0.18);
+        cursor: pointer;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        color: #fff;
+        padding: 0 0.5rem;
+        background-clip: padding-box;
+      }
+
+      .cb-dot[aria-checked="true"] {
+        outline: 2px solid rgba(255,255,255,0.85);
+      }
+
+      /* visual-only color dots */
+      .mode-deuteranopia { background: #1f77b4; } /* blue */
+      .mode-tritanopia { background: #ff7f0e; }  /* orange */
+      .mode-monochrome { background: #666666; }  /* gray */
+
+      .lang-ar  { background: #b52d26; }
+      .lang-es  { background: #f39c12; }
+      .lang-zh  { background: #27ae60; }
+
+      /* ===== Color-vision simulation filters ===== */
+      body.deuteranopia {
+        filter: contrast(0.95) saturate(0.6) hue-rotate(-20deg);
+      }
+      body.tritanopia {
+        filter: contrast(0.95) saturate(0.7) hue-rotate(20deg);
+      }
+      body.monochrome {
+        filter: grayscale(100%);
+      }
+
+      /* ===== Optional corner note (if you add it later) ===== */
+      .note {
+        position: absolute;
+        left: 16px;
+        bottom: 16px;
+        font-size: 0.75rem;
+        opacity: 0.85;
+        text-shadow: 0 1px 3px rgba(0,0,0,0.7);
+        max-width: 15rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="bg" class="bg"></div>
+    <div class="overlay"></div>
+
+    <!-- Color-blindness & language toggle -->
+    <div class="cb-toggle" aria-hidden="false">
+      <button id="cbOpen" class="cb-button" title="Color blindness & language options">☰</button>
+      <div id="cbPanel" class="cb-panel" role="radiogroup" aria-label="Color blindness modes and language">
+        <button class="cb-dot mode-deuteranopia" data-mode="deuteranopia" aria-checked="false" title="Red-green (deuteranopia)"></button>
+        <button class="cb-dot mode-tritanopia" data-mode="tritanopia" aria-checked="false" title="Blue-yellow (tritanopia)"></button>
+        <button class="cb-dot mode-monochrome" data-mode="monochrome" aria-checked="false" title="Monochrome (complete color blindness)"></button>
+        <button id="cbReset" class="cb-button" title="Reset colors & language">⟲</button>
+        <!-- Language options -->
+        <button class="cb-dot lang-ar" data-lang="ar" aria-checked="false" title="Arabic">AR</button>
+        <button class="cb-dot lang-es" data-lang="es" aria-checked="false" title="Spanish">ES</button>
+        <button class="cb-dot lang-zh" data-lang="zh" aria-checked="false" title="Chinese">中文</button>
+      </div>
+    </div>
+
+    <div class="controls" role="main">
+      <div class="menu-shell">
+        <h1 class="title">The Story of Mohamed Salah</h1>
+        <p class="subtitle">
+          <span class="highlight">Explore</span> his journey — from village streets in Egypt to global stardom,
+          activism, and the ripple effects now called the “Salah Effect.”
+        </p>
+        <div class="button-row" role="navigation" aria-label="Main menu">
+          <a href="menuPage1.html" class="menu-btn">Early Life</a>
+          <a href="menuCareer.html" class="menu-btn">Career</a>
+          <a href="menuActivism.html" class="menu-btn">Activism</a>
+          <a href="menuSalahEffect.html" class="menu-btn">The "Salah Effect"</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const bgEl = document.getElementById('bg');
+
+      // Default background image
+      try {
+        bgEl.style.backgroundImage = "url('mohamedsalah.jpeg')";
+      } catch (e) {
+        console.warn('Could not set default background:', e);
+      }
+
+      // Color blindness UI behavior
+      const cbOpen = document.getElementById('cbOpen');
+      const cbPanel = document.getElementById('cbPanel');
+      const cbDots = cbPanel ? Array.from(cbPanel.querySelectorAll('.cb-dot')) : [];
+      const cbReset = document.getElementById('cbReset');
+
+      // language dots
+      const langDots = cbPanel ? Array.from(cbPanel.querySelectorAll('[data-lang]')) : [];
+
+      // translation map
+      const translations = {
+        en: {
+          title: 'The Story of Mohamed Salah',
+          subtitle: 'Explore his journey — from village streets in Egypt to global stardom, activism, and the ripple effects now called the “Salah Effect.”',
+          btn1: 'Early Life', btn2: 'Career', btn3: 'Activism', btn4: 'The "Salah Effect"',
+          note: 'Tip: explore each chapter of Salah’s story using the buttons above.'
+        },
+        ar: {
+          title: 'قصة محمد صلاح',
+          subtitle: 'اكتشف رحلته — من شوارع القرية في مصر إلى النجومية العالمية والنشاط والتأثير المعروف الآن باسم "تأثير صلاح".',
+          btn1: 'الحياة المبكرة', btn2: 'المسيرة', btn3: 'النشاط', btn4: '"تأثير صلاح"',
+          note: 'نصيحة: استكشف فصول قصة صلاح باستخدام الأزرار أعلاه.'
+        },
+        es: {
+          title: 'La historia de Mohamed Salah',
+          subtitle: 'Explora su viaje — desde las calles de su pueblo en Egipto hasta la fama mundial, el activismo y el “Efecto Salah”.',
+          btn1: 'Primera vida', btn2: 'Carrera', btn3: 'Activismo', btn4: 'El "Efecto Salah"',
+          note: 'Consejo: explora cada capítulo de la historia de Salah con los botones de arriba.'
+        },
+        zh: {
+          title: '穆罕默德·萨拉赫的故事',
+          subtitle: '了解他的旅程——从埃及村庄的街头到世界巨星、公益行动以及被称为“萨拉赫效应”的连锁反应。',
+          btn1: '早年生活', btn2: '职业生涯', btn3: '激进主义', btn4: '“萨拉赫效应”',
+          note: '提示：使用上方按钮探索萨拉赫故事的每一章。'
+        }
+      };
+
+      function applyLang(code) {
+        const t = translations[code] || translations.en;
+        const titleEl = document.querySelector('.title');
+        const subtitleEl = document.querySelector('.subtitle');
+        const btns = document.querySelectorAll('.menu-btn');
+        const noteEl = document.querySelector('.note');
+
+        if (titleEl) titleEl.textContent = t.title;
+        if (subtitleEl) subtitleEl.textContent = t.subtitle;
+        if (btns && btns.length >= 4) {
+          btns[0].textContent = t.btn1;
+          btns[1].textContent = t.btn2;
+          btns[2].textContent = t.btn3;
+          btns[3].textContent = t.btn4;
+        }
+        if (noteEl) noteEl.textContent = t.note;
+
+        if (code === 'ar') {
+          document.documentElement.setAttribute('dir','rtl');
+          document.documentElement.setAttribute('lang','ar');
+        } else {
+          document.documentElement.setAttribute('dir','ltr');
+          document.documentElement.setAttribute(
+            'lang',
+            code === 'zh' ? 'zh' : (code === 'es' ? 'es' : 'en')
+          );
+        }
+
+        langDots.forEach(d =>
+          d.setAttribute('aria-checked', d.dataset.lang === code ? 'true' : 'false')
+        );
+
+        try { localStorage.setItem('siteLang', code); } catch (e) {}
+      }
+
+      langDots.forEach(dot => {
+        dot.addEventListener('click', () => applyLang(dot.dataset.lang));
+      });
+
+      try {
+        const savedLang = localStorage.getItem('siteLang');
+        if (savedLang) applyLang(savedLang);
+      } catch (e) {}
+
+      function applyMode(mode) {
+        document.body.classList.remove('deuteranopia','tritanopia','monochrome');
+        if (mode) document.body.classList.add(mode);
+
+        cbDots.forEach(d =>
+          d.setAttribute('aria-checked', d.dataset.mode === mode ? 'true' : 'false')
+        );
+
+        try { localStorage.setItem('colorMode', mode || ''); } catch (e) {}
+      }
+
+      if (cbOpen && cbPanel) {
+        cbOpen.addEventListener('click', () => cbPanel.classList.toggle('open'));
+      }
+
+      cbDots
+        .filter(d => d.dataset.mode)
+        .forEach(dot => {
+          dot.addEventListener('click', () => applyMode(dot.dataset.mode));
+        });
+
+      if (cbReset) cbReset.addEventListener('click', () => {
+        applyMode('');
+        applyLang('en');
+        try {
+          localStorage.removeItem('siteLang');
+          localStorage.removeItem('colorMode');
+        } catch (e) {}
+      });
+
+      try {
+        const saved = localStorage.getItem('colorMode');
+        if (saved) applyMode(saved);
+      } catch (e) {}
+    </script>
+  </body>
+</html>
